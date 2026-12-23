@@ -2,17 +2,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="google-site-verification" content="CQw8azKiZLzIcocc8gZb3x4X3TvrU0Ax1S8PWGZ-ezI">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="CQw8azKiZLzIcocc8gZb3x4X3TvrU0Ax1S8PWGZ-ezI">
 <title>JAITISH NOTES HUB | JAITISH PRESENTS</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
   --neon:#00eaff;
-  --bg:#050817;
-  --card:#101a32;
+  --neon2:#7b00ff;
+  --bg:#03040b;
+  --card:#101426;
   --text:#ffffff;
   --muted:#b8c5df;
 }
@@ -21,15 +22,21 @@ html{scroll-behavior:smooth}
 body{
   margin:0;
   font-family:Arial,sans-serif;
-  background:var(--bg);
+  background:
+    radial-gradient(ellipse at top left,#101c3b 0%,transparent 45%),
+    radial-gradient(ellipse at bottom right,#190d35 0%,transparent 45%),
+    var(--bg);
   color:var(--text);
+  min-height:100vh;
 }
 header{
   position:sticky;
   top:0;
   z-index:100;
-  background:#050817ed;
+  background:rgba(3,4,11,.94);
+  backdrop-filter:blur(14px);
   border-bottom:1px solid var(--neon);
+  box-shadow:0 0 15px #00eaff25;
   padding:15px 5%;
   display:flex;
   justify-content:space-between;
@@ -37,20 +44,30 @@ header{
   flex-wrap:wrap;
   gap:12px;
 }
-.logo{font-size:22px;font-weight:bold;color:var(--neon)}
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  color:var(--neon);
+  text-shadow:0 0 12px var(--neon);
+}
 nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--neon)}
-section{padding:45px 6%;scroll-margin-top:80px}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  transition:.2s;
+}
+nav a:hover{color:var(--neon);text-shadow:0 0 10px var(--neon)}
+section{padding:45px 6%;scroll-margin-top:85px}
 .hero{
   text-align:center;
-  padding:85px 15px;
-  background:radial-gradient(circle,#14264b,var(--bg) 70%);
+  padding:90px 15px;
+  background:radial-gradient(circle,#14264b,var(--bg) 72%);
 }
 .hero h1{
   color:var(--neon);
   font-size:clamp(35px,7vw,65px);
-  text-shadow:0 0 20px var(--neon);
+  text-shadow:0 0 12px var(--neon),0 0 30px var(--neon2);
   margin:0 0 12px;
 }
 .hero p{color:var(--muted);font-size:18px}
@@ -61,41 +78,54 @@ section{padding:45px 6%;scroll-margin-top:80px}
   padding:8px 18px;
   border-radius:30px;
   margin-top:12px;
+  box-shadow:0 0 12px #00eaff25;
 }
 h2{
   text-align:center;
   color:var(--neon);
   margin:0 0 28px;
+  text-shadow:0 0 12px #00eaff55;
 }
 .grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
   gap:18px;
 }
-.card{
-  background:var(--card);
+.card,.note-card{
+  background:linear-gradient(145deg,#111a31,#090e1d);
   border:1px solid var(--neon);
   border-radius:15px;
   padding:22px;
-  text-align:center;
-  box-shadow:0 0 10px #00eaff20;
+  box-shadow:0 0 12px #00eaff18,inset 0 0 15px #7b00ff0a;
+  transition:transform .2s,box-shadow .2s;
 }
-.card h3{color:var(--neon);margin-top:0}
-.card p{color:var(--muted);line-height:1.5}
+.card{text-align:center}
+.card:hover,.note-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 0 18px #00eaff40,0 0 25px #7b00ff20;
+}
+.card h3,.note-card h3{color:var(--neon);margin-top:0}
+.card p,.note-card p{color:var(--muted);line-height:1.6}
 button,.btn{
   display:inline-block;
-  background:var(--neon);
-  color:#001018;
-  border:0;
-  border-radius:8px;
+  background:linear-gradient(100deg,var(--neon),#7b00ff);
+  color:white;
+  border:1px solid var(--neon);
+  border-radius:9px;
   padding:11px 17px;
   font-weight:bold;
   cursor:pointer;
   text-decoration:none;
   margin:5px;
+  box-shadow:0 0 12px #00eaff35;
+  transition:.2s;
 }
-button:hover,.btn:hover{filter:brightness(1.15)}
-button:disabled{opacity:.5;cursor:not-allowed}
+button:hover,.btn:hover{
+  filter:brightness(1.2);
+  box-shadow:0 0 18px var(--neon);
+  transform:translateY(-1px);
+}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 input,select{
   width:100%;
   padding:12px;
@@ -104,65 +134,29 @@ input,select{
   border:1px solid var(--neon);
   background:#080f20;
   color:white;
+  outline:none;
 }
-label{
-  display:block;
-  text-align:left;
-  color:var(--muted);
-}
+input:focus,select:focus{box-shadow:0 0 12px #00eaff55}
+label{display:block;text-align:left;color:var(--muted)}
 .panel{
   max-width:650px;
   margin:20px auto;
-  background:var(--card);
+  background:linear-gradient(145deg,#111a31,#090e1d);
   border:1px solid var(--neon);
   border-radius:15px;
   padding:22px;
-  box-shadow:0 0 15px #00eaff15;
+  box-shadow:0 0 18px #00eaff20;
 }
-.note-card{
-  background:var(--card);
-  border:1px solid var(--neon);
-  border-radius:12px;
-  padding:18px;
-  overflow-wrap:anywhere;
-}
-.note-card h3{color:var(--neon);margin-top:0}
-.note-card p{color:var(--muted);font-size:14px}
 .hidden{display:none!important}
-#status{
-  text-align:center;
-  min-height:22px;
-  color:var(--neon);
-  margin:10px 0;
-}
-.theme-box{
-  max-width:850px;
-  margin:20px auto;
-  padding:25px;
-  border:2px solid var(--neon);
-  border-radius:18px;
-  background:var(--card);
-  box-shadow:0 0 18px #00eaff25;
-}
-.theme-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
-  gap:10px;
-  max-width:750px;
-  margin:auto;
-}
-.theme-grid button{
-  width:100%;
-  margin:0;
-  padding:12px 5px;
-}
-footer{
-  text-align:center;
-  padding:25px;
-  border-top:1px solid var(--neon);
-  color:var(--muted);
-}
 .small{font-size:12px;color:var(--muted)}
+.note-card{overflow-wrap:anywhere}
+.note-card h3{margin-top:0}
+.no-notes{
+  grid-column:1/-1;
+  text-align:center;
+  padding:35px 20px;
+}
+.no-notes h3{color:var(--neon)}
 .notes-heading{
   display:flex;
   align-items:center;
@@ -171,31 +165,82 @@ footer{
   gap:12px;
   margin-bottom:20px;
 }
-.notes-heading h2{
-  flex:1;
+.notes-heading h2{flex:1;margin:0}
+.back-button{background:#00c878;color:#001b10}
+.theme-box{
+  max-width:850px;
+  margin:20px auto;
+  padding:25px;
+  border:1px solid var(--neon);
+  border-radius:18px;
+  background:var(--card);
+  box-shadow:0 0 18px #00eaff25;
+}
+.theme-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
+  gap:10px;
+}
+.theme-grid button{
+  width:100%;
   margin:0;
+  padding:12px 5px;
+  color:#06101c;
+  text-shadow:none;
 }
-.back-button{
-  background:#00d879;
-  color:#001b10;
-  margin:0;
-}
-.no-notes{
-  grid-column:1/-1;
+footer{
   text-align:center;
-  padding:35px 20px;
-}
-.no-notes h3{color:var(--neon)}
-.page-message{
-  text-align:center;
+  padding:25px;
+  border-top:1px solid var(--neon);
   color:var(--muted);
-  padding:20px;
+}
+.danger-button{background:#ff3155;border-color:#ff3155}
+.success-button{background:#00c878;border-color:#00c878;color:#001b10}
+
+/* FLOATING THEME BUTTON */
+.theme-float{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:300;
+  border-radius:30px;
+  padding:14px 20px;
+  box-shadow:0 0 18px var(--neon),0 0 30px #7b00ff55;
+}
+.theme-popup{
+  position:fixed;
+  right:18px;
+  bottom:82px;
+  z-index:299;
+  width:min(340px,calc(100vw - 36px));
+  max-height:65vh;
+  overflow-y:auto;
+  padding:17px;
+  border:1px solid var(--neon);
+  border-radius:16px;
+  background:#080d1df5;
+  backdrop-filter:blur(15px);
+  box-shadow:0 0 25px #00eaff55,0 0 30px #7b00ff30;
+}
+.theme-popup h3{
+  color:var(--neon);
+  text-align:center;
+  margin:5px 0 15px;
+}
+.theme-popup .theme-grid{
+  grid-template-columns:repeat(3,1fr);
+}
+.theme-popup .theme-grid button{font-size:12px}
+.theme-close{
+  width:100%;
+  margin-top:12px;
+  background:#252c43;
+  border-color:#59627e;
 }
 @media(max-width:600px){
   header{justify-content:center}
   nav{justify-content:center}
   section{padding:35px 5%}
-  .notes-heading{justify-content:center}
   .notes-heading h2{flex-basis:100%}
 }
 </style>
@@ -204,15 +249,14 @@ footer{
 <body>
 
 <header>
-  <div class="logo">📚 JAITISH NOTES HUB</div>
+  <div class="logo">🎮 JAITISH NOTES HUB</div>
   <nav>
     <a href="#home" onclick="exitNotesPage()">Home</a>
     <a href="#classes" onclick="exitNotesPage()">Classes</a>
     <a href="#subjects" onclick="exitNotesPage()">Subjects</a>
     <a href="#notes" onclick="exitNotesPage()">Notes</a>
-    <a href="#themes" onclick="exitNotesPage()">Themes</a>
     <a href="#about" onclick="exitNotesPage()">About</a>
-    <a href="#adminLogin" onclick="exitNotesPage()">Admin Login</a>
+    <a href="#adminLogin" onclick="exitNotesPage()">Admin</a>
   </nav>
 </header>
 
@@ -224,7 +268,7 @@ footer{
 </section>
 
 <section class="site-section" id="classes">
-  <h2>📘 Choose Your Class</h2>
+  <h2>📘 CHOOSE YOUR CLASS</h2>
   <div class="grid">
     <div class="card">
       <h3>CLASS 9</h3>
@@ -240,53 +284,43 @@ footer{
 </section>
 
 <section class="site-section" id="subjects">
-  <h2>📚 Subjects</h2>
+  <h2>📚 SUBJECTS</h2>
   <div class="grid">
     <div class="card">
-      <h3>⚡ Physics</h3>
-      <p>भौतिक विज्ञान</p>
+      <h3>⚡ Physics</h3><p>भौतिक विज्ञान</p>
       <button onclick="filterSubject('Physics')">Open</button>
     </div>
     <div class="card">
-      <h3>🧪 Chemistry</h3>
-      <p>रसायन विज्ञान</p>
+      <h3>🧪 Chemistry</h3><p>रसायन विज्ञान</p>
       <button onclick="filterSubject('Chemistry')">Open</button>
     </div>
     <div class="card">
-      <h3>🧬 Biology</h3>
-      <p>जीव विज्ञान</p>
+      <h3>🧬 Biology</h3><p>जीव विज्ञान</p>
       <button onclick="filterSubject('Biology')">Open</button>
     </div>
     <div class="card">
-      <h3>📐 Mathematics</h3>
-      <p>Math Notes</p>
+      <h3>📐 Mathematics</h3><p>Math Notes</p>
       <button onclick="filterSubject('Mathematics')">Open</button>
     </div>
     <div class="card">
-      <h3>🇮🇳 Hindi</h3>
-      <p>Hindi Notes</p>
+      <h3>🇮🇳 Hindi</h3><p>Hindi Notes</p>
       <button onclick="filterSubject('Hindi')">Open</button>
     </div>
     <div class="card">
-      <h3>🔤 English</h3>
-      <p>English Notes</p>
+      <h3>🔤 English</h3><p>English Notes</p>
       <button onclick="filterSubject('English')">Open</button>
     </div>
     <div class="card">
-      <h3>🌍 Social Science</h3>
-      <p>SST Notes</p>
+      <h3>🌍 Social Science</h3><p>SST Notes</p>
       <button onclick="filterSubject('Social Science')">Open</button>
     </div>
   </div>
 </section>
 
-<!-- NOTES SCREEN -->
 <section id="notes">
   <div class="notes-heading">
-    <button class="back-button hidden" id="backButton" onclick="backToMain()">
-      ← Back
-    </button>
-    <h2 id="notesPageTitle">📖 Notes Library</h2>
+    <button class="back-button hidden" id="backButton" onclick="backToMain()">← Back</button>
+    <h2 id="notesPageTitle">📖 NOTES LIBRARY</h2>
   </div>
 
   <div class="panel">
@@ -308,7 +342,6 @@ footer{
       <option value="English">अंग्रेज़ी</option>
       <option value="Social Science">सामाजिक विज्ञान</option>
     </select>
-
     <button onclick="clearFilters()">Show All Notes</button>
   </div>
 
@@ -318,14 +351,14 @@ footer{
 </section>
 
 <section class="site-section" id="themes">
-  <h2>🎨 Choose Your Neon Theme</h2>
+  <h2>🎨 NEON THEMES</h2>
   <div class="theme-box">
-    <div class="theme-grid" id="themeGrid"></div>
+    <div class="theme-grid" id="mainThemeGrid"></div>
   </div>
 </section>
 
 <section class="site-section" id="about">
-  <h2>ℹ️ About JAITISH NOTES HUB</h2>
+  <h2>ℹ️ ABOUT JAITISH NOTES HUB</h2>
   <div class="card">
     <h3>Hindi</h3>
     <p>JAITISH NOTES HUB विद्यार्थियों के लिए एक शैक्षणिक प्लेटफॉर्म है। यहाँ Class 9 और Class 10 के लिए Notes और Study Materials उपलब्ध कराए जाते हैं।</p>
@@ -336,7 +369,7 @@ footer{
 </section>
 
 <section class="site-section" id="adminLogin">
-  <h2>🔐 Admin Login</h2>
+  <h2>🔐 ADMIN LOGIN</h2>
 
   <div class="panel" id="loginPanel">
     <label for="adminEmail">Admin Email</label>
@@ -380,8 +413,28 @@ footer{
     <input id="uploadFile" type="file" accept="application/pdf,.pdf">
 
     <button id="uploadButton" onclick="uploadPDF()">Upload PDF</button>
-    <button onclick="adminLogout()" style="background:#ff5c7a">Logout</button>
+    <button class="danger-button" onclick="adminLogout()">Logout</button>
     <div id="uploadStatus" class="small"></div>
+  </div>
+
+  <!-- MOVE AN EXISTING NOTE -->
+  <div class="panel hidden" id="movePanel">
+    <h3 style="color:var(--neon);text-align:center">🔄 MOVE EXISTING NOTES</h3>
+    <p class="small">गलत Class में Upload हुए Note को यहाँ चुनकर दूसरी Class में भेजें। PDF दोबारा Upload नहीं होगी।</p>
+
+    <label for="moveNoteSelect">Select Note from Class 9</label>
+    <select id="moveNoteSelect">
+      <option value="">Loading Class 9 Notes...</option>
+    </select>
+
+    <label for="moveTargetClass">Move to Class</label>
+    <select id="moveTargetClass">
+      <option value="10">Class 10</option>
+    </select>
+
+    <button class="success-button" id="moveButton" onclick="moveSelectedNote()">Move Note to Class 10</button>
+    <button onclick="loadMoveOptions()">Refresh Notes List</button>
+    <div id="moveStatus" class="small"></div>
   </div>
 </section>
 
@@ -389,6 +442,15 @@ footer{
   © 2026 JAITISH NOTES HUB | JAITISH PRESENTS
   <p>Learn Today • Lead Tomorrow</p>
 </footer>
+
+<!-- FLOATING THEME BUTTON -->
+<button class="theme-float" onclick="toggleThemePopup()">🎨 THEMES</button>
+
+<div class="theme-popup hidden" id="themePopup">
+  <h3>⚡ CHOOSE YOUR THEME</h3>
+  <div class="theme-grid" id="popupThemeGrid"></div>
+  <button class="theme-close" onclick="toggleThemePopup()">Close</button>
+</div>
 
 <script>
 /* SUPABASE CONNECTION */
@@ -400,7 +462,7 @@ const BUCKET = "study-notes";
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser = null;
 
-/* 20 NEON THEMES */
+/* 20 THEMES */
 const themes = [
   ["Cyan","#00eaff"],
   ["Purple","#a855f7"],
@@ -424,23 +486,33 @@ const themes = [
   ["Electric","#7b00ff"]
 ];
 
-const themeGrid = document.getElementById("themeGrid");
+function applyTheme(color){
+  document.documentElement.style.setProperty("--neon",color);
+  localStorage.setItem("studyHubTheme",color);
+}
 
-themes.forEach(([name,color])=>{
-  const button = document.createElement("button");
-  button.textContent = name;
-  button.style.background = color;
-  button.style.color = "#06101c";
-  button.onclick = ()=>{
-    document.documentElement.style.setProperty("--neon",color);
-    localStorage.setItem("studyHubTheme",color);
-  };
-  themeGrid.appendChild(button);
-});
+function buildThemeButtons(containerId){
+  const container = document.getElementById(containerId);
+  themes.forEach(([name,color])=>{
+    const button = document.createElement("button");
+    button.textContent = name;
+    button.style.background = color;
+    button.style.color = "#06101c";
+    button.onclick = ()=>{
+      applyTheme(color);
+    };
+    container.appendChild(button);
+  });
+}
+
+buildThemeButtons("mainThemeGrid");
+buildThemeButtons("popupThemeGrid");
 
 const savedTheme = localStorage.getItem("studyHubTheme");
-if(savedTheme){
-  document.documentElement.style.setProperty("--neon",savedTheme);
+if(savedTheme) applyTheme(savedTheme);
+
+function toggleThemePopup(){
+  document.getElementById("themePopup").classList.toggle("hidden");
 }
 
 /* SAFE TEXT */
@@ -454,41 +526,35 @@ function safeText(value){
   })[char]);
 }
 
-/* OPEN NOTES SCREEN */
+/* NOTES SCREEN */
 function openNotesPage(title){
   document.querySelectorAll(".site-section").forEach(section=>{
     section.classList.add("hidden");
   });
-
   document.getElementById("siteFooter").classList.add("hidden");
   document.getElementById("backButton").classList.remove("hidden");
   document.getElementById("notesPageTitle").textContent = title;
-
   document.getElementById("notes").scrollIntoView({behavior:"smooth"});
   loadNotes();
 }
 
-/* CLASS FILTER */
 function filterClass(className){
   document.getElementById("classFilter").value = className;
   document.getElementById("subjectFilter").value = "";
   openNotesPage("CLASS " + className + " NOTES");
 }
 
-/* SUBJECT FILTER */
 function filterSubject(subject){
   document.getElementById("subjectFilter").value = subject;
   document.getElementById("classFilter").value = "";
   openNotesPage(subject.toUpperCase() + " NOTES");
 }
 
-/* UPDATE HEADING WHEN FILTERS CHANGE */
 function updateNotesTitle(){
   const classValue = document.getElementById("classFilter").value;
   const subjectValue = document.getElementById("subjectFilter").value;
 
-  let title = "📖 Notes Library";
-
+  let title = "📖 NOTES LIBRARY";
   if(classValue && subjectValue){
     title = "CLASS " + classValue + " - " + subjectValue.toUpperCase() + " NOTES";
   }else if(classValue){
@@ -496,11 +562,9 @@ function updateNotesTitle(){
   }else if(subjectValue){
     title = subjectValue.toUpperCase() + " NOTES";
   }
-
   document.getElementById("notesPageTitle").textContent = title;
 }
 
-/* SHOW ALL NOTES */
 function clearFilters(){
   document.getElementById("classFilter").value = "";
   document.getElementById("subjectFilter").value = "";
@@ -508,24 +572,19 @@ function clearFilters(){
   loadNotes();
 }
 
-/* BACK TO MAIN WEBSITE */
 function backToMain(){
   document.querySelectorAll(".site-section").forEach(section=>{
     section.classList.remove("hidden");
   });
-
   document.getElementById("siteFooter").classList.remove("hidden");
   document.getElementById("backButton").classList.add("hidden");
-
   document.getElementById("classFilter").value = "";
   document.getElementById("subjectFilter").value = "";
-  document.getElementById("notesPageTitle").textContent = "📖 Notes Library";
-
+  document.getElementById("notesPageTitle").textContent = "📖 NOTES LIBRARY";
   loadNotes();
   document.getElementById("home").scrollIntoView({behavior:"smooth"});
 }
 
-/* EXIT NOTES SCREEN WHEN USING NAVIGATION */
 function exitNotesPage(){
   document.querySelectorAll(".site-section").forEach(section=>{
     section.classList.remove("hidden");
@@ -534,47 +593,45 @@ function exitNotesPage(){
   document.getElementById("backButton").classList.add("hidden");
 }
 
-/* CHAPTER NUMBER FOR SORTING */
+/* CHAPTER SORTING */
 function getChapterNumber(note){
   const chapterText = String(note.chapter || "") + " " + String(note.title || "");
-
-  const match = chapterText.match(
-    /(?:chapter|ch|अध्याय)?\s*[-._#:]?\s*(\d+)/i
-  );
-
+  const match = chapterText.match(/(?:chapter|ch|अध्याय)?\s*[-._#:]?\s*(\d+)/i);
   return match ? parseInt(match[1],10) : null;
 }
 
-/* SORT CHAPTERS: CH1, CH2, CH3... */
 function sortNotesByChapter(notes){
   return notes.sort((a,b)=>{
     const numA = getChapterNumber(a);
     const numB = getChapterNumber(b);
 
-    if(numA !== null && numB !== null && numA !== numB){
-      return numA - numB;
-    }
-
+    if(numA !== null && numB !== null && numA !== numB) return numA-numB;
     if(numA !== null && numB === null) return -1;
     if(numA === null && numB !== null) return 1;
 
-    const chapterCompare = String(a.chapter || "").localeCompare(
+    const compare = String(a.chapter || "").localeCompare(
       String(b.chapter || ""),
       undefined,
       {numeric:true,sensitivity:"base"}
     );
-
-    if(chapterCompare !== 0) return chapterCompare;
-
-    return new Date(a.created_at || 0) - new Date(b.created_at || 0);
+    if(compare !== 0) return compare;
+    return new Date(a.created_at || 0)-new Date(b.created_at || 0);
   });
 }
 
-/* ADMIN PANEL */
+/* SUBJECT DISPLAY */
+function displaySubject(subject){
+  if(subject === "Science" || subject === "Science - Physics") return "Physics";
+  if(subject === "Science - Chemistry") return "Chemistry";
+  if(subject === "Science - Biology") return "Biology";
+  return subject;
+}
+
+/* ADMIN UI */
 function updateAdminUI(){
   const isAdmin = currentUser && currentUser.id === ADMIN_UID;
-
   document.getElementById("adminPanel").classList.toggle("hidden",!isAdmin);
+  document.getElementById("movePanel").classList.toggle("hidden",!isAdmin);
   document.getElementById("loginPanel").classList.toggle("hidden",!!isAdmin);
 
   if(!isAdmin){
@@ -583,7 +640,7 @@ function updateAdminUI(){
   }
 }
 
-/* ADMIN LOGIN */
+/* LOGIN */
 async function adminLogin(){
   const email = document.getElementById("adminEmail").value.trim();
   const password = document.getElementById("adminPassword").value;
@@ -613,11 +670,11 @@ async function adminLogin(){
 
   currentUser = data.user;
   updateAdminUI();
-  status.textContent = "Admin login successful!";
-  document.getElementById("loginStatus").textContent = "";
+  status.textContent = "";
+  await loadMoveOptions();
 }
 
-/* ADMIN LOGOUT */
+/* LOGOUT */
 async function adminLogout(){
   await db.auth.signOut();
   currentUser = null;
@@ -625,10 +682,9 @@ async function adminLogout(){
   document.getElementById("loginStatus").textContent = "Logged out.";
 }
 
-/* CHECK SESSION */
+/* SESSION */
 async function checkSession(){
   const {data,error} = await db.auth.getSession();
-
   if(error){
     console.error(error);
     return;
@@ -642,6 +698,8 @@ async function checkSession(){
   }
 
   updateAdminUI();
+
+  if(currentUser) await loadMoveOptions();
 }
 
 /* UPLOAD PDF */
@@ -677,24 +735,18 @@ async function uploadPDF(){
   const filePath = ADMIN_UID + "/" + Date.now() + "-" + cleanName;
 
   try{
-    const {error:uploadError} = await db.storage
-      .from(BUCKET)
-      .upload(filePath,file,{
-        contentType:"application/pdf",
-        upsert:false
-      });
-
+    const {error:uploadError} = await db.storage.from(BUCKET).upload(
+      filePath,file,{contentType:"application/pdf",upsert:false}
+    );
     if(uploadError) throw uploadError;
 
-    const {error:insertError} = await db
-      .from("notes")
-      .insert([{
-        class_name:className,
-        subject:subject,
-        chapter:chapter,
-        title:title,
-        file_path:filePath
-      }]);
+    const {error:insertError} = await db.from("notes").insert([{
+      class_name:className,
+      subject:subject,
+      chapter:chapter,
+      title:title,
+      file_path:filePath
+    }]);
 
     if(insertError){
       await db.storage.from(BUCKET).remove([filePath]);
@@ -707,6 +759,7 @@ async function uploadPDF(){
     document.getElementById("uploadFile").value = "";
 
     await loadNotes();
+    await loadMoveOptions();
 
   }catch(error){
     status.textContent = "Upload failed: " + error.message;
@@ -715,7 +768,95 @@ async function uploadPDF(){
   }
 }
 
-/* LOAD NOTES */
+/* LOAD CLASS 9 NOTES INTO MOVE SELECT */
+async function loadMoveOptions(){
+  const select = document.getElementById("moveNoteSelect");
+  const status = document.getElementById("moveStatus");
+
+  if(!currentUser || currentUser.id !== ADMIN_UID) return;
+
+  select.innerHTML = '<option value="">Loading...</option>';
+
+  const {data,error} = await db
+    .from("notes")
+    .select("id,class_name,subject,chapter,title")
+    .eq("class_name","9")
+    .order("created_at",{ascending:true});
+
+  if(error){
+    select.innerHTML = '<option value="">Could not load notes</option>';
+    status.textContent = "Load error: " + error.message;
+    return;
+  }
+
+  if(!data || data.length === 0){
+    select.innerHTML = '<option value="">No Class 9 notes found</option>';
+    status.textContent = "There are no notes in Class 9.";
+    return;
+  }
+
+  select.innerHTML = '<option value="">-- Select a note --</option>';
+
+  data.forEach(note=>{
+    const option = document.createElement("option");
+    option.value = note.id;
+    option.textContent =
+      note.title + " | " + note.chapter + " | " + displaySubject(note.subject);
+    select.appendChild(option);
+  });
+
+  status.textContent = "Select the incorrectly uploaded PDF from this list.";
+}
+
+/* MOVE SELECTED NOTE TO CLASS 10 */
+async function moveSelectedNote(){
+  const status = document.getElementById("moveStatus");
+  const button = document.getElementById("moveButton");
+  const noteId = document.getElementById("moveNoteSelect").value;
+  const targetClass = document.getElementById("moveTargetClass").value;
+
+  if(!currentUser || currentUser.id !== ADMIN_UID){
+    status.textContent = "Admin access required.";
+    return;
+  }
+
+  if(!noteId){
+    status.textContent = "Please select the note you want to move.";
+    return;
+  }
+
+  if(!confirm("Selected note ko Class 10 mein move karna hai?")) return;
+
+  button.disabled = true;
+  status.textContent = "Moving note...";
+
+  try{
+    const {data,error} = await db
+      .from("notes")
+      .update({class_name:targetClass})
+      .eq("id",noteId)
+      .eq("class_name","9")
+      .select("id");
+
+    if(error) throw error;
+
+    if(!data || data.length === 0){
+      throw new Error("No note was updated. Check the database UPDATE permission.");
+    }
+
+    status.textContent = "✅ Note successfully moved to Class 10!";
+    await loadMoveOptions();
+    await loadNotes();
+
+  }catch(error){
+    status.textContent = "Move failed: " + error.message +
+      " | Supabase UPDATE permission may be required.";
+  }finally{
+    button.disabled = false;
+  }
+}
+
+/* LOAD PUBLIC NOTES */
 async function loadNotes(){
   const container = document.getElementById("notesList");
   const classValue = document.getElementById("classFilter").value;
@@ -743,7 +884,6 @@ async function loadNotes(){
     }
 
     const {data,error} = await query;
-
     if(error) throw error;
 
     if(!data || data.length === 0){
@@ -752,8 +892,7 @@ async function loadNotes(){
           <h3>📂 No Notes Available</h3>
           <p>इस विषय या कक्षा के Notes अभी उपलब्ध नहीं हैं।</p>
           <p>Notes upload होने पर यहाँ दिखाई देंगे।</p>
-        </div>
-      `;
+        </div>`;
       return;
     }
 
@@ -768,30 +907,17 @@ async function loadNotes(){
       const card = document.createElement("div");
       card.className = "note-card";
 
-      let downloadHTML = urlError
+      const downloadHTML = urlError
         ? '<p>Download link is temporarily unavailable.</p>'
         : `<a class="btn" href="${safeText(urlData.signedUrl)}" target="_blank" rel="noopener">📥 Open / Download PDF</a>`;
-
-      let displayedSubject = note.subject;
-
-      if(note.subject === "Science" || note.subject === "Science - Physics"){
-        displayedSubject = "Physics";
-      }
-      if(note.subject === "Science - Chemistry"){
-        displayedSubject = "Chemistry";
-      }
-      if(note.subject === "Science - Biology"){
-        displayedSubject = "Biology";
-      }
 
       card.innerHTML = `
         <h3>📘 ${safeText(note.title)}</h3>
         <p><b>कक्षा:</b> ${safeText(note.class_name)}</p>
-        <p><b>विषय:</b> ${safeText(displayedSubject)}</p>
+        <p><b>विषय:</b> ${safeText(displaySubject(note.subject))}</p>
         <p><b>अध्याय:</b> ${safeText(note.chapter)}</p>
         ${downloadHTML}
       `;
-
       container.appendChild(card);
     }
 
@@ -800,15 +926,13 @@ async function loadNotes(){
       <div class="card no-notes">
         <h3>Unable to load notes</h3>
         <p>${safeText(error.message)}</p>
-      </div>
-    `;
+      </div>`;
   }
 }
 
-/* START WEBSITE */
+/* START */
 checkSession();
 loadNotes();
 </script>
-
 </body>
 </html>
