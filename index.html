@@ -43,18 +43,23 @@ section{padding:45px 6%;scroll-margin-top:80px}
   background:radial-gradient(circle,#14264b,var(--bg) 70%);
 }
 .hero h1{
-  color:var(--neon);font-size:clamp(35px,7vw,65px);
+  color:var(--neon);
+  font-size:clamp(35px,7vw,65px);
   text-shadow:0 0 20px var(--neon);
   margin:0 0 12px;
 }
 .hero p{color:var(--muted);font-size:18px}
 .tag{
-  display:inline-block;border:1px solid var(--neon);
-  color:var(--neon);padding:8px 18px;border-radius:30px;
+  display:inline-block;
+  border:1px solid var(--neon);
+  color:var(--neon);
+  padding:8px 18px;
+  border-radius:30px;
   margin-top:12px;
 }
 h2{
-  text-align:center;color:var(--neon);
+  text-align:center;
+  color:var(--neon);
   margin:0 0 28px;
 }
 .grid{
@@ -65,7 +70,8 @@ h2{
 .card{
   background:var(--card);
   border:1px solid var(--neon);
-  border-radius:15px;padding:22px;
+  border-radius:15px;
+  padding:22px;
   text-align:center;
   box-shadow:0 0 10px #00eaff20;
 }
@@ -73,46 +79,70 @@ h2{
 .card p{color:var(--muted);line-height:1.5}
 button,.btn{
   display:inline-block;
-  background:var(--neon);color:#001018;
-  border:0;border-radius:8px;
-  padding:11px 17px;font-weight:bold;
-  cursor:pointer;text-decoration:none;
+  background:var(--neon);
+  color:#001018;
+  border:0;
+  border-radius:8px;
+  padding:11px 17px;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
   margin:5px;
 }
 button:hover,.btn:hover{filter:brightness(1.15)}
 input,select{
-  width:100%;padding:12px;margin:7px 0 14px;
-  border-radius:8px;border:1px solid var(--neon);
-  background:#080f20;color:white;
+  width:100%;
+  padding:12px;
+  margin:7px 0 14px;
+  border-radius:8px;
+  border:1px solid var(--neon);
+  background:#080f20;
+  color:white;
 }
-label{display:block;text-align:left;color:var(--muted)}
+label{
+  display:block;
+  text-align:left;
+  color:var(--muted);
+}
 .panel{
-  max-width:650px;margin:20px auto;
-  background:var(--card);border:1px solid var(--neon);
-  border-radius:15px;padding:22px;
+  max-width:650px;
+  margin:20px auto;
+  background:var(--card);
+  border:1px solid var(--neon);
+  border-radius:15px;
+  padding:22px;
 }
 .note-card{
-  background:var(--card);border:1px solid var(--neon);
-  border-radius:12px;padding:18px;
+  background:var(--card);
+  border:1px solid var(--neon);
+  border-radius:12px;
+  padding:18px;
   overflow-wrap:anywhere;
 }
 .note-card h3{color:var(--neon);margin-top:0}
 .note-card p{color:var(--muted);font-size:14px}
 .hidden{display:none!important}
 #status{
-  text-align:center;min-height:22px;
-  color:var(--neon);margin:10px 0;
+  text-align:center;
+  min-height:22px;
+  color:var(--neon);
+  margin:10px 0;
 }
 .theme-grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
-  gap:10px;max-width:700px;margin:auto;
+  gap:10px;
+  max-width:700px;
+  margin:auto;
 }
 .theme-grid button{
-  width:100%;margin:0;padding:12px 5px;
+  width:100%;
+  margin:0;
+  padding:12px 5px;
 }
 footer{
-  text-align:center;padding:25px;
+  text-align:center;
+  padding:25px;
   border-top:1px solid var(--neon);
   color:var(--muted);
 }
@@ -166,11 +196,41 @@ footer{
 <section id="subjects">
   <h2>📚 Subjects</h2>
   <div class="grid">
-    <div class="card"><h3>🔬 Science</h3><p>Science Notes</p><button onclick="filterSubject('Science')">Open</button></div>
-    <div class="card"><h3>📐 Mathematics</h3><p>Math Notes</p><button onclick="filterSubject('Mathematics')">Open</button></div>
-    <div class="card"><h3>🇮🇳 Hindi</h3><p>Hindi Notes</p><button onclick="filterSubject('Hindi')">Open</button></div>
-    <div class="card"><h3>🔤 English</h3><p>English Notes</p><button onclick="filterSubject('English')">Open</button></div>
-    <div class="card"><h3>🌍 Social Science</h3><p>SST Notes</p><button onclick="filterSubject('Social Science')">Open</button></div>
+    <div class="card">
+      <h3>⚡ Physics</h3>
+      <p>भौतिक विज्ञान</p>
+      <button onclick="filterSubject('Physics')">Open</button>
+    </div>
+    <div class="card">
+      <h3>🧪 Chemistry</h3>
+      <p>रसायन विज्ञान</p>
+      <button onclick="filterSubject('Chemistry')">Open</button>
+    </div>
+    <div class="card">
+      <h3>🧬 Biology</h3>
+      <p>जीव विज्ञान</p>
+      <button onclick="filterSubject('Biology')">Open</button>
+    </div>
+    <div class="card">
+      <h3>📐 Mathematics</h3>
+      <p>Math Notes</p>
+      <button onclick="filterSubject('Mathematics')">Open</button>
+    </div>
+    <div class="card">
+      <h3>🇮🇳 Hindi</h3>
+      <p>Hindi Notes</p>
+      <button onclick="filterSubject('Hindi')">Open</button>
+    </div>
+    <div class="card">
+      <h3>🔤 English</h3>
+      <p>English Notes</p>
+      <button onclick="filterSubject('English')">Open</button>
+    </div>
+    <div class="card">
+      <h3>🌍 Social Science</h3>
+      <p>SST Notes</p>
+      <button onclick="filterSubject('Social Science')">Open</button>
+    </div>
   </div>
 </section>
 
@@ -184,14 +244,16 @@ footer{
       <option value="10">Class 10</option>
     </select>
 
-    <label for="subjectFilter">Select Subject</label>
+    <label for="subjectFilter">विषय चुनें</label>
     <select id="subjectFilter" onchange="loadNotes()">
-      <option value="">All Subjects</option>
-      <option>Science</option>
-      <option>Mathematics</option>
-      <option>Hindi</option>
-      <option>English</option>
-      <option>Social Science</option>
+      <option value="">सभी विषय</option>
+      <option value="Physics">Physics</option>
+      <option value="Chemistry">Chemistry</option>
+      <option value="Biology">Biology</option>
+      <option value="Mathematics">गणित</option>
+      <option value="Hindi">हिंदी</option>
+      <option value="English">अंग्रेज़ी</option>
+      <option value="Social Science">सामाजिक विज्ञान</option>
     </select>
     <button onclick="clearFilters()">Show All Notes</button>
   </div>
@@ -203,7 +265,9 @@ footer{
 
 <section id="themes">
   <h2>🎨 Choose Your Neon Theme</h2>
-  <div class="theme-grid" id="themeGrid"></div>
+  <div class="panel">
+    <div class="theme-grid" id="themeGrid"></div>
+  </div>
 </section>
 
 <section id="about">
@@ -241,13 +305,15 @@ footer{
       <option value="10">Class 10</option>
     </select>
 
-    <label for="uploadSubject">Subject</label>
+    <label for="uploadSubject">विषय चुनें</label>
     <select id="uploadSubject">
-      <option>Science</option>
-      <option>Mathematics</option>
-      <option>Hindi</option>
-      <option>English</option>
-      <option>Social Science</option>
+      <option value="Physics">Physics</option>
+      <option value="Chemistry">Chemistry</option>
+      <option value="Biology">Biology</option>
+      <option value="Mathematics">गणित</option>
+      <option value="Hindi">हिंदी</option>
+      <option value="English">अंग्रेज़ी</option>
+      <option value="Social Science">सामाजिक विज्ञान</option>
     </select>
 
     <label for="uploadChapter">Chapter Name</label>
@@ -271,6 +337,7 @@ footer{
 </footer>
 
 <script>
+/* Supabase connection */
 const SUPABASE_URL = "https://sugunifrmpwanzdknnsz.supabase.co";
 const SUPABASE_KEY = "sb_publishable_4freHsuv6nGzu2WcAA-pBA_CJsi655C";
 
@@ -283,13 +350,26 @@ let currentUser = null;
 
 /* Theme selection: 20 themes */
 const themes = [
-  ["Cyan","#00eaff"],["Purple","#a855f7"],["Pink","#ff1493"],
-  ["Green","#00ff88"],["Red","#ff4444"],["Blue","#3388ff"],
-  ["Orange","#ff9900"],["Yellow","#ffee00"],["Lime","#aaff00"],
-  ["Aqua","#00ffd5"],["Violet","#8a2be2"],["Rose","#ff6688"],
-  ["Gold","#ffd700"],["White","#ffffff"],["Sky","#38bdf8"],
-  ["Mint","#98ffcc"],["Coral","#ff7f50"],["Magenta","#ff00ff"],
-  ["Emerald","#00c878"],["Electric","#7b00ff"]
+  ["Cyan","#00eaff"],
+  ["Purple","#a855f7"],
+  ["Pink","#ff1493"],
+  ["Green","#00ff88"],
+  ["Red","#ff4444"],
+  ["Blue","#3388ff"],
+  ["Orange","#ff9900"],
+  ["Yellow","#ffee00"],
+  ["Lime","#aaff00"],
+  ["Aqua","#00ffd5"],
+  ["Violet","#8a2be2"],
+  ["Rose","#ff6688"],
+  ["Gold","#ffd700"],
+  ["White","#ffffff"],
+  ["Sky","#38bdf8"],
+  ["Mint","#98ffcc"],
+  ["Coral","#ff7f50"],
+  ["Magenta","#ff00ff"],
+  ["Emerald","#00c878"],
+  ["Electric","#7b00ff"]
 ];
 
 const themeGrid = document.getElementById("themeGrid");
@@ -311,6 +391,7 @@ if(savedTheme){
   document.documentElement.style.setProperty("--neon",savedTheme);
 }
 
+/* Safe HTML text display */
 function safeText(value){
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&":"&amp;",
@@ -321,6 +402,7 @@ function safeText(value){
   })[char]);
 }
 
+/* Class and subject filters */
 function filterClass(className){
   document.getElementById("classFilter").value = className;
   document.getElementById("subjectFilter").value = "";
@@ -340,6 +422,7 @@ function clearFilters(){
   loadNotes();
 }
 
+/* Show/hide administrator panel */
 function updateAdminUI(){
   const isAdmin = currentUser && currentUser.id === ADMIN_UID;
 
@@ -352,6 +435,7 @@ function updateAdminUI(){
   }
 }
 
+/* Admin login */
 async function adminLogin(){
   const email = document.getElementById("adminEmail").value.trim();
   const password = document.getElementById("adminPassword").value;
@@ -385,6 +469,7 @@ async function adminLogin(){
   document.getElementById("loginStatus").textContent = "";
 }
 
+/* Admin logout */
 async function adminLogout(){
   await db.auth.signOut();
   currentUser = null;
@@ -392,6 +477,7 @@ async function adminLogout(){
   document.getElementById("loginStatus").textContent = "Logged out.";
 }
 
+/* Check existing login */
 async function checkSession(){
   const {data,error} = await db.auth.getSession();
 
@@ -410,6 +496,7 @@ async function checkSession(){
   updateAdminUI();
 }
 
+/* Upload PDF */
 async function uploadPDF(){
   const status = document.getElementById("uploadStatus");
   const button = document.getElementById("uploadButton");
@@ -480,6 +567,7 @@ async function uploadPDF(){
   }
 }
 
+/* Load public notes */
 async function loadNotes(){
   const container = document.getElementById("notesList");
   const classValue = document.getElementById("classFilter").value;
@@ -493,15 +581,25 @@ async function loadNotes(){
       .select("id,class_name,subject,chapter,title,file_path,created_at")
       .order("created_at",{ascending:false});
 
-    if(classValue) query = query.eq("class_name",classValue);
-    if(subjectValue) query = query.eq("subject",subjectValue);
+    if(classValue){
+      query = query.eq("class_name",classValue);
+    }
+
+    if(subjectValue){
+      if(subjectValue === "Physics"){
+        query = query.or("subject.eq.Physics,subject.eq.Science,subject.eq.Science - Physics");
+      }else{
+        query = query.eq("subject",subjectValue);
+      }
+    }
 
     const {data,error} = await query;
 
     if(error) throw error;
 
     if(!data || data.length === 0){
-      container.innerHTML = '<div class="card"><h3>No Notes Found</h3><p>Notes will appear here when available.</p></div>';
+      container.innerHTML =
+        '<div class="card"><h3>No Notes Found</h3><p>Notes will appear here when available.</p></div>';
       return;
     }
 
@@ -519,11 +617,23 @@ async function loadNotes(){
         ? '<p>Download link is temporarily unavailable.</p>'
         : `<a class="btn" href="${safeText(urlData.signedUrl)}" target="_blank" rel="noopener">📥 Open / Download PDF</a>`;
 
+      let displayedSubject = note.subject;
+
+      if(note.subject === "Science" || note.subject === "Science - Physics"){
+        displayedSubject = "Physics";
+      }
+      if(note.subject === "Science - Chemistry"){
+        displayedSubject = "Chemistry";
+      }
+      if(note.subject === "Science - Biology"){
+        displayedSubject = "Biology";
+      }
+
       card.innerHTML = `
         <h3>${safeText(note.title)}</h3>
-        <p><b>Class:</b> ${safeText(note.class_name)}</p>
-        <p><b>Subject:</b> ${safeText(note.subject)}</p>
-        <p><b>Chapter:</b> ${safeText(note.chapter)}</p>
+        <p><b>कक्षा:</b> ${safeText(note.class_name)}</p>
+        <p><b>विषय:</b> ${safeText(displayedSubject)}</p>
+        <p><b>अध्याय:</b> ${safeText(note.chapter)}</p>
         ${downloadHTML}
       `;
 
@@ -538,6 +648,7 @@ async function loadNotes(){
   }
 }
 
+/* Start */
 checkSession();
 loadNotes();
 </script>
