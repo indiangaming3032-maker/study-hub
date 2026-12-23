@@ -25,12 +25,17 @@ body{
   color:var(--text);
 }
 header{
-  position:sticky;top:0;z-index:10;
+  position:sticky;
+  top:0;
+  z-index:100;
   background:#050817ed;
   border-bottom:1px solid var(--neon);
   padding:15px 5%;
-  display:flex;justify-content:space-between;
-  align-items:center;flex-wrap:wrap;gap:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
 }
 .logo{font-size:22px;font-weight:bold;color:var(--neon)}
 nav{display:flex;gap:15px;flex-wrap:wrap}
@@ -90,6 +95,7 @@ button,.btn{
   margin:5px;
 }
 button:hover,.btn:hover{filter:brightness(1.15)}
+button:disabled{opacity:.5;cursor:not-allowed}
 input,select{
   width:100%;
   padding:12px;
@@ -111,6 +117,7 @@ label{
   border:1px solid var(--neon);
   border-radius:15px;
   padding:22px;
+  box-shadow:0 0 15px #00eaff15;
 }
 .note-card{
   background:var(--card);
@@ -128,11 +135,20 @@ label{
   color:var(--neon);
   margin:10px 0;
 }
+.theme-box{
+  max-width:850px;
+  margin:20px auto;
+  padding:25px;
+  border:2px solid var(--neon);
+  border-radius:18px;
+  background:var(--card);
+  box-shadow:0 0 18px #00eaff25;
+}
 .theme-grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
   gap:10px;
-  max-width:700px;
+  max-width:750px;
   margin:auto;
 }
 .theme-grid button{
@@ -147,10 +163,40 @@ footer{
   color:var(--muted);
 }
 .small{font-size:12px;color:var(--muted)}
+.notes-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:20px;
+}
+.notes-heading h2{
+  flex:1;
+  margin:0;
+}
+.back-button{
+  background:#00d879;
+  color:#001b10;
+  margin:0;
+}
+.no-notes{
+  grid-column:1/-1;
+  text-align:center;
+  padding:35px 20px;
+}
+.no-notes h3{color:var(--neon)}
+.page-message{
+  text-align:center;
+  color:var(--muted);
+  padding:20px;
+}
 @media(max-width:600px){
   header{justify-content:center}
   nav{justify-content:center}
   section{padding:35px 5%}
+  .notes-heading{justify-content:center}
+  .notes-heading h2{flex-basis:100%}
 }
 </style>
 </head>
@@ -160,24 +206,24 @@ footer{
 <header>
   <div class="logo">📚 JAITISH NOTES HUB</div>
   <nav>
-    <a href="#home">Home</a>
-    <a href="#classes">Classes</a>
-    <a href="#subjects">Subjects</a>
-    <a href="#notes">Notes</a>
-    <a href="#themes">Themes</a>
-    <a href="#about">About</a>
-    <a href="#adminLogin">Admin Login</a>
+    <a href="#home" onclick="exitNotesPage()">Home</a>
+    <a href="#classes" onclick="exitNotesPage()">Classes</a>
+    <a href="#subjects" onclick="exitNotesPage()">Subjects</a>
+    <a href="#notes" onclick="exitNotesPage()">Notes</a>
+    <a href="#themes" onclick="exitNotesPage()">Themes</a>
+    <a href="#about" onclick="exitNotesPage()">About</a>
+    <a href="#adminLogin" onclick="exitNotesPage()">Admin Login</a>
   </nav>
 </header>
 
-<section class="hero" id="home">
+<section class="site-section hero" id="home">
   <h1>JAITISH NOTES HUB</h1>
   <p>Learn More • Practice More • Achieve More</p>
   <div class="tag">⚡ JAITISH PRESENTS</div>
   <p>Free Study Materials for Class 9 & 10</p>
 </section>
 
-<section id="classes">
+<section class="site-section" id="classes">
   <h2>📘 Choose Your Class</h2>
   <div class="grid">
     <div class="card">
@@ -193,7 +239,7 @@ footer{
   </div>
 </section>
 
-<section id="subjects">
+<section class="site-section" id="subjects">
   <h2>📚 Subjects</h2>
   <div class="grid">
     <div class="card">
@@ -234,18 +280,25 @@ footer{
   </div>
 </section>
 
+<!-- NOTES SCREEN -->
 <section id="notes">
-  <h2>📖 Notes Library</h2>
+  <div class="notes-heading">
+    <button class="back-button hidden" id="backButton" onclick="backToMain()">
+      ← Back
+    </button>
+    <h2 id="notesPageTitle">📖 Notes Library</h2>
+  </div>
+
   <div class="panel">
     <label for="classFilter">Select Class</label>
-    <select id="classFilter" onchange="loadNotes()">
+    <select id="classFilter" onchange="updateNotesTitle();loadNotes()">
       <option value="">All Classes</option>
       <option value="9">Class 9</option>
       <option value="10">Class 10</option>
     </select>
 
     <label for="subjectFilter">विषय चुनें</label>
-    <select id="subjectFilter" onchange="loadNotes()">
+    <select id="subjectFilter" onchange="updateNotesTitle();loadNotes()">
       <option value="">सभी विषय</option>
       <option value="Physics">Physics</option>
       <option value="Chemistry">Chemistry</option>
@@ -255,6 +308,7 @@ footer{
       <option value="English">अंग्रेज़ी</option>
       <option value="Social Science">सामाजिक विज्ञान</option>
     </select>
+
     <button onclick="clearFilters()">Show All Notes</button>
   </div>
 
@@ -263,14 +317,14 @@ footer{
   </div>
 </section>
 
-<section id="themes">
+<section class="site-section" id="themes">
   <h2>🎨 Choose Your Neon Theme</h2>
-  <div class="panel">
+  <div class="theme-box">
     <div class="theme-grid" id="themeGrid"></div>
   </div>
 </section>
 
-<section id="about">
+<section class="site-section" id="about">
   <h2>ℹ️ About JAITISH NOTES HUB</h2>
   <div class="card">
     <h3>Hindi</h3>
@@ -281,7 +335,7 @@ footer{
   </div>
 </section>
 
-<section id="adminLogin">
+<section class="site-section" id="adminLogin">
   <h2>🔐 Admin Login</h2>
 
   <div class="panel" id="loginPanel">
@@ -317,7 +371,7 @@ footer{
     </select>
 
     <label for="uploadChapter">Chapter Name</label>
-    <input id="uploadChapter" type="text" placeholder="Enter chapter name">
+    <input id="uploadChapter" type="text" placeholder="Example: Chapter 1 - Light">
 
     <label for="uploadTitle">PDF Title</label>
     <input id="uploadTitle" type="text" placeholder="Enter PDF title">
@@ -331,24 +385,22 @@ footer{
   </div>
 </section>
 
-<footer>
+<footer id="siteFooter">
   © 2026 JAITISH NOTES HUB | JAITISH PRESENTS
   <p>Learn Today • Lead Tomorrow</p>
 </footer>
 
 <script>
-/* Supabase connection */
+/* SUPABASE CONNECTION */
 const SUPABASE_URL = "https://sugunifrmpwanzdknnsz.supabase.co";
 const SUPABASE_KEY = "sb_publishable_4freHsuv6nGzu2WcAA-pBA_CJsi655C";
-
 const ADMIN_UID = "bf6497cd-2e3b-4e0e-8517-242eac754da9";
 const BUCKET = "study-notes";
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser = null;
 
-/* Theme selection: 20 themes */
+/* 20 NEON THEMES */
 const themes = [
   ["Cyan","#00eaff"],
   ["Purple","#a855f7"],
@@ -391,9 +443,9 @@ if(savedTheme){
   document.documentElement.style.setProperty("--neon",savedTheme);
 }
 
-/* Safe HTML text display */
+/* SAFE TEXT */
 function safeText(value){
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
@@ -402,27 +454,123 @@ function safeText(value){
   })[char]);
 }
 
-/* Class and subject filters */
+/* OPEN NOTES SCREEN */
+function openNotesPage(title){
+  document.querySelectorAll(".site-section").forEach(section=>{
+    section.classList.add("hidden");
+  });
+
+  document.getElementById("siteFooter").classList.add("hidden");
+  document.getElementById("backButton").classList.remove("hidden");
+  document.getElementById("notesPageTitle").textContent = title;
+
+  document.getElementById("notes").scrollIntoView({behavior:"smooth"});
+  loadNotes();
+}
+
+/* CLASS FILTER */
 function filterClass(className){
   document.getElementById("classFilter").value = className;
   document.getElementById("subjectFilter").value = "";
-  document.getElementById("notes").scrollIntoView();
-  loadNotes();
+  openNotesPage("CLASS " + className + " NOTES");
 }
 
+/* SUBJECT FILTER */
 function filterSubject(subject){
   document.getElementById("subjectFilter").value = subject;
-  document.getElementById("notes").scrollIntoView();
-  loadNotes();
+  document.getElementById("classFilter").value = "";
+  openNotesPage(subject.toUpperCase() + " NOTES");
 }
 
+/* UPDATE HEADING WHEN FILTERS CHANGE */
+function updateNotesTitle(){
+  const classValue = document.getElementById("classFilter").value;
+  const subjectValue = document.getElementById("subjectFilter").value;
+
+  let title = "📖 Notes Library";
+
+  if(classValue && subjectValue){
+    title = "CLASS " + classValue + " - " + subjectValue.toUpperCase() + " NOTES";
+  }else if(classValue){
+    title = "CLASS " + classValue + " NOTES";
+  }else if(subjectValue){
+    title = subjectValue.toUpperCase() + " NOTES";
+  }
+
+  document.getElementById("notesPageTitle").textContent = title;
+}
+
+/* SHOW ALL NOTES */
 function clearFilters(){
   document.getElementById("classFilter").value = "";
   document.getElementById("subjectFilter").value = "";
+  document.getElementById("notesPageTitle").textContent = "ALL NOTES";
   loadNotes();
 }
 
-/* Show/hide administrator panel */
+/* BACK TO MAIN WEBSITE */
+function backToMain(){
+  document.querySelectorAll(".site-section").forEach(section=>{
+    section.classList.remove("hidden");
+  });
+
+  document.getElementById("siteFooter").classList.remove("hidden");
+  document.getElementById("backButton").classList.add("hidden");
+
+  document.getElementById("classFilter").value = "";
+  document.getElementById("subjectFilter").value = "";
+  document.getElementById("notesPageTitle").textContent = "📖 Notes Library";
+
+  loadNotes();
+  document.getElementById("home").scrollIntoView({behavior:"smooth"});
+}
+
+/* EXIT NOTES SCREEN WHEN USING NAVIGATION */
+function exitNotesPage(){
+  document.querySelectorAll(".site-section").forEach(section=>{
+    section.classList.remove("hidden");
+  });
+  document.getElementById("siteFooter").classList.remove("hidden");
+  document.getElementById("backButton").classList.add("hidden");
+}
+
+/* CHAPTER NUMBER FOR SORTING */
+function getChapterNumber(note){
+  const chapterText = String(note.chapter || "") + " " + String(note.title || "");
+
+  const match = chapterText.match(
+    /(?:chapter|ch|अध्याय)?\s*[-._#:]?\s*(\d+)/i
+  );
+
+  return match ? parseInt(match[1],10) : null;
+}
+
+/* SORT CHAPTERS: CH1, CH2, CH3... */
+function sortNotesByChapter(notes){
+  return notes.sort((a,b)=>{
+    const numA = getChapterNumber(a);
+    const numB = getChapterNumber(b);
+
+    if(numA !== null && numB !== null && numA !== numB){
+      return numA - numB;
+    }
+
+    if(numA !== null && numB === null) return -1;
+    if(numA === null && numB !== null) return 1;
+
+    const chapterCompare = String(a.chapter || "").localeCompare(
+      String(b.chapter || ""),
+      undefined,
+      {numeric:true,sensitivity:"base"}
+    );
+
+    if(chapterCompare !== 0) return chapterCompare;
+
+    return new Date(a.created_at || 0) - new Date(b.created_at || 0);
+  });
+}
+
+/* ADMIN PANEL */
 function updateAdminUI(){
   const isAdmin = currentUser && currentUser.id === ADMIN_UID;
 
@@ -435,7 +583,7 @@ function updateAdminUI(){
   }
 }
 
-/* Admin login */
+/* ADMIN LOGIN */
 async function adminLogin(){
   const email = document.getElementById("adminEmail").value.trim();
   const password = document.getElementById("adminPassword").value;
@@ -469,7 +617,7 @@ async function adminLogin(){
   document.getElementById("loginStatus").textContent = "";
 }
 
-/* Admin logout */
+/* ADMIN LOGOUT */
 async function adminLogout(){
   await db.auth.signOut();
   currentUser = null;
@@ -477,7 +625,7 @@ async function adminLogout(){
   document.getElementById("loginStatus").textContent = "Logged out.";
 }
 
-/* Check existing login */
+/* CHECK SESSION */
 async function checkSession(){
   const {data,error} = await db.auth.getSession();
 
@@ -496,7 +644,7 @@ async function checkSession(){
   updateAdminUI();
 }
 
-/* Upload PDF */
+/* UPLOAD PDF */
 async function uploadPDF(){
   const status = document.getElementById("uploadStatus");
   const button = document.getElementById("uploadButton");
@@ -567,7 +715,7 @@ async function uploadPDF(){
   }
 }
 
-/* Load public notes */
+/* LOAD NOTES */
 async function loadNotes(){
   const container = document.getElementById("notesList");
   const classValue = document.getElementById("classFilter").value;
@@ -578,8 +726,7 @@ async function loadNotes(){
   try{
     let query = db
       .from("notes")
-      .select("id,class_name,subject,chapter,title,file_path,created_at")
-      .order("created_at",{ascending:false});
+      .select("id,class_name,subject,chapter,title,file_path,created_at");
 
     if(classValue){
       query = query.eq("class_name",classValue);
@@ -587,7 +734,9 @@ async function loadNotes(){
 
     if(subjectValue){
       if(subjectValue === "Physics"){
-        query = query.or("subject.eq.Physics,subject.eq.Science,subject.eq.Science - Physics");
+        query = query.or(
+          "subject.eq.Physics,subject.eq.Science,subject.eq.Science - Physics"
+        );
       }else{
         query = query.eq("subject",subjectValue);
       }
@@ -598,14 +747,20 @@ async function loadNotes(){
     if(error) throw error;
 
     if(!data || data.length === 0){
-      container.innerHTML =
-        '<div class="card"><h3>No Notes Found</h3><p>Notes will appear here when available.</p></div>';
+      container.innerHTML = `
+        <div class="card no-notes">
+          <h3>📂 No Notes Available</h3>
+          <p>इस विषय या कक्षा के Notes अभी उपलब्ध नहीं हैं।</p>
+          <p>Notes upload होने पर यहाँ दिखाई देंगे।</p>
+        </div>
+      `;
       return;
     }
 
+    const sortedNotes = sortNotesByChapter(data);
     container.innerHTML = "";
 
-    for(const note of data){
+    for(const note of sortedNotes){
       const {data:urlData,error:urlError} = await db.storage
         .from(BUCKET)
         .createSignedUrl(note.file_path,3600);
@@ -630,7 +785,7 @@ async function loadNotes(){
       }
 
       card.innerHTML = `
-        <h3>${safeText(note.title)}</h3>
+        <h3>📘 ${safeText(note.title)}</h3>
         <p><b>कक्षा:</b> ${safeText(note.class_name)}</p>
         <p><b>विषय:</b> ${safeText(displayedSubject)}</p>
         <p><b>अध्याय:</b> ${safeText(note.chapter)}</p>
@@ -641,14 +796,16 @@ async function loadNotes(){
     }
 
   }catch(error){
-    container.innerHTML =
-      '<div class="card"><h3>Unable to load notes</h3><p>' +
-      safeText(error.message) +
-      '</p></div>';
+    container.innerHTML = `
+      <div class="card no-notes">
+        <h3>Unable to load notes</h3>
+        <p>${safeText(error.message)}</p>
+      </div>
+    `;
   }
 }
 
-/* Start */
+/* START WEBSITE */
 checkSession();
 loadNotes();
 </script>
