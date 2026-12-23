@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDY HUB | JAITISH PRESENTS</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+  --neon:#00eaff;
+  --bg:#050817;
+  --card:#101a32;
+  --text:#ffffff;
+  --muted:#b8c5df;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  position:sticky;top:0;z-index:10;
+  background:#050817ed;
+  border-bottom:1px solid var(--neon);
+  padding:15px 5%;
+  display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:12px;
+}
+.logo{font-size:22px;font-weight:bold;color:var(--neon)}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--neon)}
+section{padding:45px 6%;scroll-margin-top:80px}
+.hero{
+  text-align:center;
+  padding:85px 15px;
+  background:radial-gradient(circle,#14264b,var(--bg) 70%);
+}
+.hero h1{
+  color:var(--neon);font-size:clamp(35px,7vw,65px);
+  text-shadow:0 0 20px var(--neon);
+  margin:0 0 12px;
+}
+.hero p{color:var(--muted);font-size:18px}
+.tag{
+  display:inline-block;border:1px solid var(--neon);
+  color:var(--neon);padding:8px 18px;border-radius:30px;
+  margin-top:12px;
+}
+h2{
+  text-align:center;color:var(--neon);
+  margin:0 0 28px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:18px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--neon);
+  border-radius:15px;padding:22px;
+  text-align:center;
+  box-shadow:0 0 10px #00eaff20;
+}
+.card h3{color:var(--neon);margin-top:0}
+.card p{color:var(--muted);line-height:1.5}
+button,.btn{
+  display:inline-block;
+  background:var(--neon);color:#001018;
+  border:0;border-radius:8px;
+  padding:11px 17px;font-weight:bold;
+  cursor:pointer;text-decoration:none;
+  margin:5px;
+}
+button:hover,.btn:hover{filter:brightness(1.15)}
+input,select{
+  width:100%;padding:12px;margin:7px 0 14px;
+  border-radius:8px;border:1px solid var(--neon);
+  background:#080f20;color:white;
+}
+label{display:block;text-align:left;color:var(--muted)}
+.panel{
+  max-width:650px;margin:20px auto;
+  background:var(--card);border:1px solid var(--neon);
+  border-radius:15px;padding:22px;
+}
+.note-card{
+  background:var(--card);border:1px solid var(--neon);
+  border-radius:12px;padding:18px;
+  overflow-wrap:anywhere;
+}
+.note-card h3{color:var(--neon);margin-top:0}
+.note-card p{color:var(--muted);font-size:14px}
+.hidden{display:none!important}
+#status{
+  text-align:center;min-height:22px;
+  color:var(--neon);margin:10px 0;
+}
+.theme-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
+  gap:10px;max-width:700px;margin:auto;
+}
+.theme-grid button{
+  width:100%;margin:0;padding:12px 5px;
+}
+footer{
+  text-align:center;padding:25px;
+  border-top:1px solid var(--neon);
+  color:var(--muted);
+}
+.small{font-size:12px;color:var(--muted)}
+@media(max-width:600px){
+  header{justify-content:center}
+  nav{justify-content:center}
+  section{padding:35px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">📚 STUDY HUB</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#classes">Classes</a>
+    <a href="#subjects">Subjects</a>
+    <a href="#notes">Notes</a>
+    <a href="#themes">Themes</a>
+    <a href="#about">About</a>
+    <a href="#adminLogin">Admin Login</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>STUDY HUB</h1>
+  <p>Learn More • Practice More • Achieve More</p>
+  <div class="tag">⚡ JAITISH PRESENTS</div>
+  <p>Free Study Materials for Class 9 & 10</p>
+</section>
+
+<section id="classes">
+  <h2>📘 Choose Your Class</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>CLASS 9</h3>
+      <p>Class 9 Notes and Study Materials</p>
+      <button onclick="filterClass('9')">Explore Class 9</button>
+    </div>
+    <div class="card">
+      <h3>CLASS 10</h3>
+      <p>Class 10 Notes and Study Materials</p>
+      <button onclick="filterClass('10')">Explore Class 10</button>
+    </div>
+  </div>
+</section>
+
+<section id="subjects">
+  <h2>📚 Subjects</h2>
+  <div class="grid">
+    <div class="card"><h3>🔬 Science</h3><p>Science Notes</p><button onclick="filterSubject('Science')">Open</button></div>
+    <div class="card"><h3>📐 Mathematics</h3><p>Math Notes</p><button onclick="filterSubject('Mathematics')">Open</button></div>
+    <div class="card"><h3>🇮🇳 Hindi</h3><p>Hindi Notes</p><button onclick="filterSubject('Hindi')">Open</button></div>
+    <div class="card"><h3>🔤 English</h3><p>English Notes</p><button onclick="filterSubject('English')">Open</button></div>
+    <div class="card"><h3>🌍 Social Science</h3><p>SST Notes</p><button onclick="filterSubject('Social Science')">Open</button></div>
+  </div>
+</section>
+
+<section id="notes">
+  <h2>📖 Notes Library</h2>
+  <div class="panel">
+    <label for="classFilter">Select Class</label>
+    <select id="classFilter" onchange="loadNotes()">
+      <option value="">All Classes</option>
+      <option value="9">Class 9</option>
+      <option value="10">Class 10</option>
+    </select>
+
+    <label for="subjectFilter">Select Subject</label>
+    <select id="subjectFilter" onchange="loadNotes()">
+      <option value="">All Subjects</option>
+      <option>Science</option>
+      <option>Mathematics</option>
+      <option>Hindi</option>
+      <option>English</option>
+      <option>Social Science</option>
+    </select>
+    <button onclick="clearFilters()">Show All Notes</button>
+  </div>
+
+  <div id="notesList" class="grid">
+    <div class="card">Loading notes...</div>
+  </div>
+</section>
+
+<section id="themes">
+  <h2>🎨 Choose Your Neon Theme</h2>
+  <div class="theme-grid" id="themeGrid"></div>
+</section>
+
+<section id="about">
+  <h2>ℹ️ About STUDY HUB</h2>
+  <div class="card">
+    <h3>Hindi</h3>
+    <p>STUDY HUB विद्यार्थियों के लिए एक शैक्षणिक प्लेटफॉर्म है। यहाँ Class 9 और Class 10 के लिए Notes और Study Materials उपलब्ध कराए जाते हैं।</p>
+    <h3>English</h3>
+    <p>STUDY HUB is an educational platform for students. It provides study materials and notes for Class 9 and Class 10.</p>
+    <div class="tag">JAITISH PRESENTS</div>
+  </div>
+</section>
+
+<!-- Admin Login: Upload panel appears only after the authorized admin logs in -->
+<section id="adminLogin">
+  <h2>🔐 Admin Login</h2>
+
+  <div class="panel" id="loginPanel">
+    <label for="adminEmail">Admin Email</label>
+    <input id="adminEmail" type="email" placeholder="Enter your admin email" autocomplete="username">
+
+    <label for="adminPassword">Password</label>
+    <input id="adminPassword" type="password" placeholder="Enter your password" autocomplete="current-password">
+
+    <button onclick="adminLogin()">Login</button>
+    <div id="loginStatus" class="small"></div>
+  </div>
+
+  <div class="panel hidden" id="adminPanel">
+    <h3 style="color:var(--neon);text-align:center">⚡ ADMIN PDF UPLOAD</h3>
+    <p class="small">Only the authorized administrator can upload or delete notes.</p>
+
+    <label for="uploadClass">Class</label>
+    <select id="uploadClass">
+      <option value="9">Class 9</option>
+      <option value="10">Class 10</option>
+    </select>
+
+    <label for="uploadSubject">Subject</label>
+    <select id="uploadSubject">
+      <option>Science</option>
+      <option>Mathematics</option>
+      <option>Hindi</option>
+      <option>English</option>
+      <option>Social Science</option>
+    </select>
+
+    <label for="uploadChapter">Chapter Name</label>
+    <input id="uploadChapter" type="text" placeholder="Enter chapter name">
+
+    <label for="uploadTitle">PDF Title</label>
+    <input id="uploadTitle" type="text" placeholder="Enter PDF title">
+
+    <label for="uploadFile">Select PDF File</label>
+    <input id="uploadFile" type="file" accept="application/pdf,.pdf">
+
+    <button id="uploadButton" onclick="uploadPDF()">Upload PDF</button>
+    <button onclick="adminLogout()" style="background:#ff5c7a">Logout</button>
+    <div id="uploadStatus" class="small"></div>
+  </div>
+</section>
+
+<footer>
+  © 2026 STUDY HUB | JAITISH PRESENTS
+  <p>Learn Today • Lead Tomorrow</p>
+</footer>
+
+<script>
+/* Supabase connection */
+const SUPABASE_URL = "https://sugunifrmpwanzdknnsz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_4freHsuv6nGzu2WcAA-pBA_CJsi655C";
+
+const ADMIN_UID = "bf6497cd-2e3b-4e0e-8517-242eac754da9";
+const BUCKET = "study-notes";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUser = null;
+
+/* Theme selection: 20 themes */
+const themes = [
+  ["Cyan","#00eaff"],["Purple","#a855f7"],["Pink","#ff1493"],
+  ["Green","#00ff88"],["Red","#ff4444"],["Blue","#3388ff"],
+  ["Orange","#ff9900"],["Yellow","#ffee00"],["Lime","#aaff00"],
+  ["Aqua","#00ffd5"],["Violet","#8a2be2"],["Rose","#ff6688"],
+  ["Gold","#ffd700"],["White","#ffffff"],["Sky","#38bdf8"],
+  ["Mint","#98ffcc"],["Coral","#ff7f50"],["Magenta","#ff00ff"],
+  ["Emerald","#00c878"],["Electric","#7b00ff"]
+];
+
+const themeGrid = document.getElementById("themeGrid");
+
+themes.forEach(([name,color])=>{
+  const button = document.createElement("button");
+  button.textContent = name;
+  button.style.background = color;
+  button.style.color = "#06101c";
+  button.onclick = ()=>{
+    document.documentElement.style.setProperty("--neon",color);
+    localStorage.setItem("studyHubTheme",color);
+  };
+  themeGrid.appendChild(button);
+});
+
+const savedTheme = localStorage.getItem("studyHubTheme");
+if(savedTheme){
+  document.documentElement.style.setProperty("--neon",savedTheme);
+}
+
+/* Safe HTML text display */
+function safeText(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+/* Class and subject filters */
+function filterClass(className){
+  document.getElementById("classFilter").value = className;
+  document.getElementById("subjectFilter").value = "";
+  document.getElementById("notes").scrollIntoView();
+  loadNotes();
+}
+
+function filterSubject(subject){
+  document.getElementById("subjectFilter").value = subject;
+  document.getElementById("notes").scrollIntoView();
+  loadNotes();
+}
+
+function clearFilters(){
+  document.getElementById("classFilter").value = "";
+  document.getElementById("subjectFilter").value = "";
+  loadNotes();
+}
+
+/* Show/hide administrator panel */
+function updateAdminUI(){
+  const isAdmin = currentUser && currentUser.id === ADMIN_UID;
+
+  document.getElementById("adminPanel").classList.toggle("hidden",!isAdmin);
+  document.getElementById("loginPanel").classList.toggle("hidden",!!isAdmin);
+
+  if(!isAdmin){
+    document.getElementById("adminEmail").value = "";
+    document.getElementById("adminPassword").value = "";
+  }
+}
+
+/* Admin login */
+async function adminLogin(){
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const status = document.getElementById("loginStatus");
+
+  if(!email || !password){
+    status.textContent = "Please enter email and password.";
+    return;
+  }
+
+  status.textContent = "Logging in...";
+
+  const {data,error} = await db.auth.signInWithPassword({email,password});
+
+  if(error){
+    status.textContent = "Login failed: " + error.message;
+    return;
+  }
+
+  if(data.user.id !== ADMIN_UID){
+    await db.auth.signOut();
+    currentUser = null;
+    updateAdminUI();
+    status.textContent = "Access denied. This account is not the authorized admin.";
+    return;
+  }
+
+  currentUser = data.user;
+  updateAdminUI();
+  status.textContent = "Admin login successful!";
+  document.getElementById("loginStatus").textContent = "";
+}
+
+/* Admin logout */
+async function adminLogout(){
+  await db.auth.signOut();
+  currentUser = null;
+  updateAdminUI();
+  document.getElementById("loginStatus").textContent = "Logged out.";
+}
+
+/* Check existing login */
+async function checkSession(){
+  const {data,error} = await db.auth.getSession();
+
+  if(error){
+    console.error(error);
+    return;
+  }
+
+  currentUser = data.session?.user ?? null;
+
+  if(currentUser && currentUser.id !== ADMIN_UID){
+    await db.auth.signOut();
+    currentUser = null;
+  }
+
+  updateAdminUI();
+}
+
+/* Upload PDF */
+async function uploadPDF(){
+  const status = document.getElementById("uploadStatus");
+  const button = document.getElementById("uploadButton");
+
+  if(!currentUser || currentUser.id !== ADMIN_UID){
+    status.textContent = "Admin access required.";
+    return;
+  }
+
+  const className = document.getElementById("uploadClass").value;
+  const subject = document.getElementById("uploadSubject").value;
+  const chapter = document.getElementById("uploadChapter").value.trim();
+  const title = document.getElementById("uploadTitle").value.trim();
+  const file = document.getElementById("uploadFile").files[0];
+
+  if(!chapter || !title || !file){
+    status.textContent = "Please fill all fields and select a PDF.";
+    return;
+  }
+
+  if(file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")){
+    status.textContent = "Only PDF files are allowed.";
+    return;
+  }
+
+  button.disabled = true;
+  status.textContent = "Uploading PDF... Please wait.";
+
+  const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const filePath = ADMIN_UID + "/" + Date.now() + "-" + cleanName;
+
+  try{
+    const {error:uploadError} = await db.storage
+      .from(BUCKET)
+      .upload(filePath,file,{
+        contentType:"application/pdf",
+        upsert:false
+      });
+
+    if(uploadError) throw uploadError;
+
+    const {error:insertError} = await db
+      .from("notes")
+      .insert([{
+        class_name:className,
+        subject:subject,
+        chapter:chapter,
+        title:title,
+        file_path:filePath
+      }]);
+
+    if(insertError){
+      await db.storage.from(BUCKET).remove([filePath]);
+      throw insertError;
+    }
+
+    status.textContent = "PDF uploaded successfully!";
+    document.getElementById("uploadChapter").value = "";
+    document.getElementById("uploadTitle").value = "";
+    document.getElementById("uploadFile").value = "";
+
+    await loadNotes();
+
+  }catch(error){
+    status.textContent = "Upload failed: " + error.message;
+  }finally{
+    button.disabled = false;
+  }
+}
+
+/* Load public notes */
+async function loadNotes(){
+  const container = document.getElementById("notesList");
+  const classValue = document.getElementById("classFilter").value;
+  const subjectValue = document.getElementById("subjectFilter").value;
+
+  container.innerHTML = '<div class="card">Loading notes...</div>';
+
+  try{
+    let query = db
+      .from("notes")
+      .select("id,class_name,subject,chapter,title,file_path,created_at")
+      .order("created_at",{ascending:false});
+
+    if(classValue) query = query.eq("class_name",classValue);
+    if(subjectValue) query = query.eq("subject",subjectValue);
+
+    const {data,error} = await query;
+
+    if(error) throw error;
+
+    if(!data || data.length === 0){
+      container.innerHTML = '<div class="card"><h3>No Notes Found</h3><p>Notes will appear here when available.</p></div>';
+      return;
+    }
+
+    container.innerHTML = "";
+
+    for(const note of data){
+      const {data:urlData,error:urlError} = await db.storage
+        .from(BUCKET)
+        .createSignedUrl(note.file_path,3600);
+
+      const card = document.createElement("div");
+      card.className = "note-card";
+
+      let downloadHTML = urlError
+        ? '<p>Download link is temporarily unavailable.</p>'
+        : `<a class="btn" href="${safeText(urlData.signedUrl)}" target="_blank" rel="noopener">📥 Open / Download PDF</a>`;
+
+      let deleteHTML = "";
+      if(currentUser && currentUser.id === ADMIN_UID){
+        deleteHTML = `<button style="background:#ff5c7a" onclick="deleteNote('${safeText(note.id)}','${safeText(note.file_path)}')">Delete Note</button>`;
+      }
+
+      card.innerHTML = `
+        <h3>${safeText(note.title)}</h3>
+        <p><b>Class:</b> ${safeText(note.class_name)}</p>
+        <p><b>Subject:</b> ${safeText(note.subject)}</p>
+        <p><b>Chapter:</b> ${safeText(note.chapter)}</p>
+        ${downloadHTML}
+        ${deleteHTML}
+      `;
+
+      container.appendChild(card);
+    }
+
+  }catch(error){
+    container.innerHTML =
+      '<div class="card"><h3>Unable to load notes</h3><p>' +
+      safeText(error.message) +
+      '</p></div>';
+  }
+}
+
+/* Delete note: admin only */
+async function deleteNote(id,filePath){
+  if(!currentUser || currentUser.id !== ADMIN_UID){
+    alert("Admin access required.");
+    return;
+  }
+
+  if(!confirm("Are you sure you want to delete this note?")) return;
+
+  try{
+    const {error:storageError} = await db.storage
+      .from(BUCKET)
+      .remove([filePath]);
+
+    if(storageError) throw storageError;
+
+    const {error:dbError} = await db
+      .from("notes")
+      .delete()
+      .eq("id",id);
+
+    if(dbError) throw dbError;
+
+    alert("Note deleted successfully.");
+    await loadNotes();
+
+  }catch(error){
+    alert("Delete failed: " + error.message);
+  }
+}
+
+/* Start */
+checkSession();
+loadNotes();
+</script>
+
+</body>
+</html>
