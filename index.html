@@ -436,21 +436,6 @@ footer{
     <button onclick="loadMoveOptions()">Refresh Notes List</button>
     <div id="moveStatus" class="small"></div>
   </div>
-
-  <!-- DELETE PDF OPTION -->
-  <div class="panel hidden" id="deletePanel">
-    <h3 style="color:#ff3155;text-align:center">🗑️ DELETE PDF</h3>
-    <p class="small">यहाँ से किसी भी Class की PDF को चुनकर Delete कर सकते हो। Delete करने से पहले Confirmation आएगा।</p>
-
-    <label for="deleteNoteSelect">Select PDF to Delete</label>
-    <select id="deleteNoteSelect">
-      <option value="">Loading PDFs...</option>
-    </select>
-
-    <button class="danger-button" id="deleteButton" onclick="deleteSelectedNote()">🗑️ Delete Selected PDF</button>
-    <button onclick="loadDeleteOptions()">Refresh PDF List</button>
-    <div id="deleteStatus" class="small"></div>
-  </div>
 </section>
 
 <footer id="siteFooter">
@@ -647,7 +632,6 @@ function updateAdminUI(){
   const isAdmin = currentUser && currentUser.id === ADMIN_UID;
   document.getElementById("adminPanel").classList.toggle("hidden",!isAdmin);
   document.getElementById("movePanel").classList.toggle("hidden",!isAdmin);
-  document.getElementById("deletePanel").classList.toggle("hidden",!isAdmin);
   document.getElementById("loginPanel").classList.toggle("hidden",!!isAdmin);
 
   if(!isAdmin){
@@ -688,7 +672,6 @@ async function adminLogin(){
   updateAdminUI();
   status.textContent = "";
   await loadMoveOptions();
-  await loadDeleteOptions();
 }
 
 /* LOGOUT */
@@ -718,7 +701,6 @@ async function checkSession(){
 
   if(currentUser){
     await loadMoveOptions();
-    await loadDeleteOptions();
   }
 }
 
@@ -780,7 +762,6 @@ async function uploadPDF(){
 
     await loadNotes();
     await loadMoveOptions();
-    await loadDeleteOptions();
 
   }catch(error){
     status.textContent = "Upload failed: " + error.message;
@@ -868,136 +849,10 @@ async function moveSelectedNote(){
     status.textContent = "✅ Note successfully moved to Class 10!";
     await loadMoveOptions();
     await loadNotes();
-    await loadDeleteOptions();
 
   }catch(error){
     status.textContent = "Move failed: " + error.message +
       " | Supabase UPDATE permission may be required.";
-  }finally{
-    button.disabled = false;
-  }
-}
-
-/* LOAD ALL PDFS INTO DELETE SELECT */
-async function loadDeleteOptions(){
-  const select = document.getElementById("deleteNoteSelect");
-  const status = document.getElementById("deleteStatus");
-
-  if(!currentUser || currentUser.id !== ADMIN_UID) return;
-
-  select.innerHTML = '<option value="">Loading PDFs...</option>';
-
-  try{
-    const {data,error} = await db
-      .from("notes")
-      .select("id,class_name,subject,chapter,title")
-      .order("created_at",{ascending:false});
-
-    if(error) throw error;
-
-    if(!data || data.length === 0){
-      select.innerHTML = '<option value="">No PDFs found</option>';
-      status.textContent = "No notes are available to delete.";
-      return;
-    }
-
-    select.innerHTML = '<option value="">-- Select PDF --</option>';
-
-    data.forEach(note=>{
-      const option = document.createElement("option");
-      option.value = note.id;
-      option.textContent =
-        "Class " + note.class_name + " | " +
-        note.title + " | " +
-        note.chapter + " | " +
-        displaySubject(note.subject);
-      select.appendChild(option);
-    });
-
-    status.textContent = data.length + " PDF(s) found.";
-
-  }catch(error){
-    select.innerHTML = '<option value="">Could not load PDFs</option>';
-    status.textContent = "Load error: " + error.message;
-  }
-}
-
-/* DELETE SELECTED PDF */
-async function deleteSelectedNote(){
-  const status = document.getElementById("deleteStatus");
-  const button = document.getElementById("deleteButton");
-  const noteId = document.getElementById("deleteNoteSelect").value;
-
-  if(!currentUser || currentUser.id !== ADMIN_UID){
-    status.textContent = "Admin access required.";
-    return;
-  }
-
-  if(!noteId){
-    status.textContent = "Please select a PDF first.";
-    return;
-  }
-
-  button.disabled = true;
-  status.textContent = "Checking selected PDF...";
-
-  try{
-    /* Get the selected PDF details */
-    const {data:note,error:findError} = await db
-      .from("notes")
-      .select("id,title,file_path,class_name")
-      .eq("id",noteId)
-      .maybeSingle();
-
-    if(findError) throw findError;
-    if(!note) throw new Error("Selected PDF was not found.");
-
-    const confirmed = confirm(
-      "क्या आप यह PDF हमेशा के लिए Delete करना चाहते हैं?\n\n" +
-      note.title + "\nClass " + note.class_name +
-      "\n\nयह काम वापस नहीं किया जा सकता।"
-    );
-
-    if(!confirmed){
-      status.textContent = "Delete cancelled.";
-      return;
-    }
-
-    status.textContent = "Deleting PDF record...";
-
-    /* Delete the database record first */
-    const {data:deletedRows,error:deleteError} = await db
-      .from("notes")
-      .delete()
-      .eq("id",noteId)
-      .select("id");
-
-    if(deleteError) throw deleteError;
-
-    if(!deletedRows || deletedRows.length === 0){
-      throw new Error("Database record was not deleted. Check Supabase DELETE permission.");
-    }
-
-    /* Remove the actual PDF from Supabase Storage */
-    const {error:storageError} = await db.storage
-      .from(BUCKET)
-      .remove([note.file_path]);
-
-    if(storageError){
-      status.textContent =
-        "Database record deleted, but PDF storage cleanup failed: " +
-        storageError.message;
-    }else{
-      status.textContent = "✅ PDF and its database record deleted successfully!";
-    }
-
-    await loadDeleteOptions();
-    await loadMoveOptions();
-    await loadNotes();
-
-  }catch(error){
-    status.textContent = "Delete failed: " + error.message +
-      " | Supabase DELETE permission may be required.";
   }finally{
     button.disabled = false;
   }
