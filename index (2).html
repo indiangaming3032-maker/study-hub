@@ -1,0 +1,1032 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="JAITISH NOTES HUB provides Class 9 and Class 10 study notes, Physics, Chemistry, Biology, Mathematics and PDF study materials.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JAITISH NOTES HUB | Class 9 & 10 Study Notes">
+<meta property="og:description" content="Explore Class 9 and Class 10 notes and study PDFs at JAITISH NOTES HUB.">
+<meta property="og:image" content="jaitish.jpg">
+<meta name="google-site-verification" content="CQw8azKiZLzIcocc8gZb3x4X3TvrU0Ax1S8PWGZ-ezI">
+<title>JAITISH NOTES HUB | JAITISH PRESENTS</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+  --neon:#00eaff;
+  --neon2:#7b00ff;
+  --bg:#03040b;
+  --card:#101426;
+  --text:#ffffff;
+  --muted:#b8c5df;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at top left,#101c3b 0%,transparent 45%),
+    radial-gradient(ellipse at bottom right,#190d35 0%,transparent 45%),
+    var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(3,4,11,.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--neon);
+  box-shadow:0 0 15px #00eaff25;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  color:var(--neon);
+  text-shadow:0 0 12px var(--neon);
+}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  transition:.2s;
+}
+nav a:hover{color:var(--neon);text-shadow:0 0 10px var(--neon)}
+section{padding:45px 6%;scroll-margin-top:85px}
+.hero{
+  text-align:center;
+  padding:90px 15px;
+  background:radial-gradient(circle,#14264b,var(--bg) 72%);
+}
+.hero h1{
+  color:var(--neon);
+  font-size:clamp(35px,7vw,65px);
+  text-shadow:0 0 12px var(--neon),0 0 30px var(--neon2);
+  margin:0 0 12px;
+}
+.hero p{color:var(--muted);font-size:18px}
+.tag{
+  display:inline-block;
+  border:1px solid var(--neon);
+  color:var(--neon);
+  padding:8px 18px;
+  border-radius:30px;
+  margin-top:12px;
+  box-shadow:0 0 12px #00eaff25;
+}
+h2{
+  text-align:center;
+  color:var(--neon);
+  margin:0 0 28px;
+  text-shadow:0 0 12px #00eaff55;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:18px;
+}
+.card,.note-card{
+  background:linear-gradient(145deg,#111a31,#090e1d);
+  border:1px solid var(--neon);
+  border-radius:15px;
+  padding:22px;
+  box-shadow:0 0 12px #00eaff18,inset 0 0 15px #7b00ff0a;
+  transition:transform .2s,box-shadow .2s;
+}
+.card{text-align:center}
+.card:hover,.note-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 0 18px #00eaff40,0 0 25px #7b00ff20;
+}
+.card h3,.note-card h3{color:var(--neon);margin-top:0}
+.card p,.note-card p{color:var(--muted);line-height:1.6}
+button,.btn{
+  display:inline-block;
+  background:linear-gradient(100deg,var(--neon),#7b00ff);
+  color:white;
+  border:1px solid var(--neon);
+  border-radius:9px;
+  padding:11px 17px;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+  margin:5px;
+  box-shadow:0 0 12px #00eaff35;
+  transition:.2s;
+}
+button:hover,.btn:hover{
+  filter:brightness(1.2);
+  box-shadow:0 0 18px var(--neon);
+  transform:translateY(-1px);
+}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+input,select{
+  width:100%;
+  padding:12px;
+  margin:7px 0 14px;
+  border-radius:8px;
+  border:1px solid var(--neon);
+  background:#080f20;
+  color:white;
+  outline:none;
+}
+input:focus,select:focus{box-shadow:0 0 12px #00eaff55}
+label{display:block;text-align:left;color:var(--muted)}
+.panel{
+  max-width:650px;
+  margin:20px auto;
+  background:linear-gradient(145deg,#111a31,#090e1d);
+  border:1px solid var(--neon);
+  border-radius:15px;
+  padding:22px;
+  box-shadow:0 0 18px #00eaff20;
+}
+.hidden{display:none!important}
+.small{font-size:12px;color:var(--muted)}
+.note-card{overflow-wrap:anywhere}
+.note-card h3{margin-top:0}
+.no-notes{
+  grid-column:1/-1;
+  text-align:center;
+  padding:35px 20px;
+}
+.no-notes h3{color:var(--neon)}
+.notes-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:20px;
+}
+.notes-heading h2{flex:1;margin:0}
+.back-button{background:#00c878;color:#001b10}
+.theme-box{
+  max-width:850px;
+  margin:20px auto;
+  padding:25px;
+  border:1px solid var(--neon);
+  border-radius:18px;
+  background:var(--card);
+  box-shadow:0 0 18px #00eaff25;
+}
+.theme-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
+  gap:10px;
+}
+.theme-grid button{
+  width:100%;
+  margin:0;
+  padding:12px 5px;
+  color:#06101c;
+  text-shadow:none;
+}
+.founder-mini{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  width:max-content;max-width:calc(100% - 24px);margin:25px auto 0;
+  padding:10px 18px;border:1px solid var(--neon);border-radius:16px;
+  background:#080d1ddd;box-shadow:0 0 18px #00eaff35,0 0 24px #7b00ff25;
+}
+.founder-mini img{
+  width:76px;height:76px;object-fit:cover;border-radius:50%;
+  border:2px solid var(--neon);box-shadow:0 0 14px var(--neon);
+}
+.founder-mini div{display:flex;flex-direction:column;text-align:left;gap:5px}
+.founder-mini strong{color:var(--neon);font-size:20px;text-shadow:0 0 10px var(--neon)}
+.founder-mini span{color:var(--muted);font-size:13px}
+footer{
+  text-align:center;
+  padding:25px;
+  border-top:1px solid var(--neon);
+  color:var(--muted);
+}
+.danger-button{background:#ff3155;border-color:#ff3155}
+.success-button{background:#00c878;border-color:#00c878;color:#001b10}
+
+/* FLOATING THEME BUTTON */
+.theme-float{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:300;
+  border-radius:30px;
+  padding:14px 20px;
+  box-shadow:0 0 18px var(--neon),0 0 30px #7b00ff55;
+}
+.theme-popup{
+  position:fixed;
+  right:18px;
+  bottom:82px;
+  z-index:299;
+  width:min(340px,calc(100vw - 36px));
+  max-height:65vh;
+  overflow-y:auto;
+  padding:17px;
+  border:1px solid var(--neon);
+  border-radius:16px;
+  background:#080d1df5;
+  backdrop-filter:blur(15px);
+  box-shadow:0 0 25px #00eaff55,0 0 30px #7b00ff30;
+}
+.theme-popup h3{
+  color:var(--neon);
+  text-align:center;
+  margin:5px 0 15px;
+}
+.theme-popup .theme-grid{
+  grid-template-columns:repeat(3,1fr);
+}
+.theme-popup .theme-grid button{font-size:12px}
+.theme-close{
+  width:100%;
+  margin-top:12px;
+  background:#252c43;
+  border-color:#59627e;
+}
+@media(max-width:600px){
+  header{justify-content:center}
+  nav{justify-content:center}
+  section{padding:35px 5%}
+  .notes-heading h2{flex-basis:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎮 JAITISH NOTES HUB</div>
+  <nav>
+    <a href="?page=home">Home</a>
+    <a href="?page=classes">Classes</a>
+    <a href="?page=about">About</a>
+    <a href="?page=admin">Admin</a>
+  </nav>
+</header>
+
+<section class="site-section hero" id="home">
+  <h1>JAITISH NOTES HUB</h1>
+  <p>Learn More • Practice More • Achieve More</p>
+  <div class="tag">⚡ JAITISH PRESENTS</div>
+  <p>Free Study Materials for Class 9 & 10</p>
+  <div class="founder-mini">
+    <img src="jaitish.jpg" alt="Jaitish, founder of JAITISH NOTES HUB" loading="lazy">
+    <div><strong>JAITISH</strong><span>Founder • JAITISH NOTES HUB</span></div>
+  </div>
+</section>
+
+<section class="site-section" id="classes">
+  <h2>📘 CHOOSE YOUR CLASS</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>CLASS 9</h3>
+      <p>Class 9 Notes and Study Materials</p>
+      <button onclick="goToSubjects('9')">Explore Class 9</button>
+    </div>
+    <div class="card">
+      <h3>CLASS 10</h3>
+      <p>Class 10 Notes and Study Materials</p>
+      <button onclick="goToSubjects('10')">Explore Class 10</button>
+    </div>
+  </div>
+</section>
+
+<section class="site-section" id="subjects">
+  <h2 id="subjectsPageTitle">📚 SUBJECTS</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>⚡ Physics</h3><p>भौतिक विज्ञान</p>
+      <button onclick="goToNotes('Physics')">Open</button>
+    </div>
+    <div class="card">
+      <h3>🧪 Chemistry</h3><p>रसायन विज्ञान</p>
+      <button onclick="goToNotes('Chemistry')">Open</button>
+    </div>
+    <div class="card">
+      <h3>🧬 Biology</h3><p>जीव विज्ञान</p>
+      <button onclick="goToNotes('Biology')">Open</button>
+    </div>
+    <div class="card">
+      <h3>📐 Mathematics</h3><p>Math Notes</p>
+      <button onclick="goToNotes('Mathematics')">Open</button>
+    </div>
+    <div class="card">
+      <h3>🇮🇳 Hindi</h3><p>Hindi Notes</p>
+      <button onclick="goToNotes('Hindi')">Open</button>
+    </div>
+    <div class="card">
+      <h3>🔤 English</h3><p>English Notes</p>
+      <button onclick="goToNotes('English')">Open</button>
+    </div>
+    <div class="card">
+      <h3>🌍 Social Science</h3><p>SST Notes</p>
+      <button onclick="goToNotes('Social Science')">Open</button>
+    </div>
+  </div>
+</section>
+
+<section class="site-section hidden" id="notes">
+  <div class="notes-heading">
+    <button class="back-button hidden" id="backButton" onclick="goBackFromNotes()">← Back</button>
+    <h2 id="notesPageTitle">📖 NOTES LIBRARY</h2>
+  </div>
+
+  <div class="panel">
+    <label for="classFilter">Select Class</label>
+    <select id="classFilter" onchange="updateNotesTitle();loadNotes()">
+      <option value="">All Classes</option>
+      <option value="9">Class 9</option>
+      <option value="10">Class 10</option>
+    </select>
+
+    <label for="subjectFilter">विषय चुनें</label>
+    <select id="subjectFilter" onchange="updateNotesTitle();loadNotes()">
+      <option value="">सभी विषय</option>
+      <option value="Physics">Physics</option>
+      <option value="Chemistry">Chemistry</option>
+      <option value="Biology">Biology</option>
+      <option value="Mathematics">गणित</option>
+      <option value="Hindi">हिंदी</option>
+      <option value="English">अंग्रेज़ी</option>
+      <option value="Social Science">सामाजिक विज्ञान</option>
+    </select>
+    <button onclick="clearFilters()">Show All Notes</button>
+  </div>
+
+  <div id="notesList" class="grid">
+    <div class="card">Loading notes...</div>
+  </div>
+</section>
+
+<section class="site-section hidden" id="pdfViewer">
+  <div class="notes-heading">
+    <button class="back-button" onclick="goBackFromPDF()">← Back to Notes</button>
+    <h2 id="pdfPageTitle">📄 PDF VIEWER</h2>
+  </div>
+  <div class="panel" style="max-width:1100px">
+    <p id="pdfInfo" class="small">Loading PDF...</p>
+    <div style="width:100%;height:78vh;min-height:520px;background:#fff;border-radius:10px;overflow:hidden">
+      <iframe id="pdfFrame" title="Study Notes PDF" style="width:100%;height:100%;border:0" loading="lazy"></iframe>
+    </div>
+    <p style="text-align:center"><a id="pdfOpenTab" class="btn" target="_blank" rel="noopener">Open PDF in New Tab</a></p>
+  </div>
+</section>
+
+<section class="site-section" id="about">
+  <h2>ℹ️ ABOUT JAITISH NOTES HUB</h2>
+  <div class="card">
+    <h3>Hindi</h3>
+    <p>JAITISH NOTES HUB विद्यार्थियों के लिए एक शैक्षणिक प्लेटफॉर्म है। यहाँ Class 9 और Class 10 के लिए Notes और Study Materials उपलब्ध कराए जाते हैं।</p>
+    <h3>English</h3>
+    <p>JAITISH NOTES HUB is an educational platform for students. It provides study materials and notes for Class 9 and Class 10.</p>
+    <div class="tag">JAITISH PRESENTS</div>
+  </div>
+</section>
+
+<section class="site-section" id="adminLogin">
+  <h2>🔐 ADMIN LOGIN</h2>
+
+  <div class="panel" id="loginPanel">
+    <label for="adminEmail">Admin Email</label>
+    <input id="adminEmail" type="email" placeholder="Enter your admin email" autocomplete="username">
+
+    <label for="adminPassword">Password</label>
+    <input id="adminPassword" type="password" placeholder="Enter your password" autocomplete="current-password">
+
+    <button onclick="adminLogin()">Login</button>
+    <div id="loginStatus" class="small"></div>
+  </div>
+
+  <div class="panel hidden" id="adminPanel">
+    <h3 style="color:var(--neon);text-align:center">⚡ ADMIN PDF UPLOAD</h3>
+    <p class="small">Only the authorized administrator can upload notes.</p>
+
+    <label for="uploadClass">Class</label>
+    <select id="uploadClass">
+      <option value="9">Class 9</option>
+      <option value="10">Class 10</option>
+    </select>
+
+    <label for="uploadSubject">विषय चुनें</label>
+    <select id="uploadSubject">
+      <option value="Physics">Physics</option>
+      <option value="Chemistry">Chemistry</option>
+      <option value="Biology">Biology</option>
+      <option value="Mathematics">गणित</option>
+      <option value="Hindi">हिंदी</option>
+      <option value="English">अंग्रेज़ी</option>
+      <option value="Social Science">सामाजिक विज्ञान</option>
+    </select>
+
+    <label for="uploadChapter">Chapter Name</label>
+    <input id="uploadChapter" type="text" placeholder="Example: Chapter 1 - Light">
+
+    <label for="uploadTitle">PDF Title</label>
+    <input id="uploadTitle" type="text" placeholder="Enter PDF title">
+
+    <label for="uploadFile">Select PDF File</label>
+    <input id="uploadFile" type="file" accept="application/pdf,.pdf">
+
+    <button id="uploadButton" onclick="uploadPDF()">Upload PDF</button>
+    <button class="danger-button" onclick="adminLogout()">Logout</button>
+    <div id="uploadStatus" class="small"></div>
+  </div>
+
+  <!-- MOVE AN EXISTING NOTE -->
+  <div class="panel hidden" id="movePanel">
+    <h3 style="color:var(--neon);text-align:center">🔄 MOVE EXISTING NOTES</h3>
+    <p class="small">Admin Login पर Class 9 में गलत upload हुई Physics PDF अपने-आप Class 10 में move होगी। जरूरत पड़ने पर नीचे से कोई note manually भी move कर सकते हैं। PDF दोबारा Upload नहीं होगी।</p>
+
+    <label for="moveNoteSelect">Select Note from Class 9</label>
+    <select id="moveNoteSelect">
+      <option value="">Loading Class 9 Notes...</option>
+    </select>
+
+    <label for="moveTargetClass">Move to Class</label>
+    <select id="moveTargetClass">
+      <option value="10">Class 10</option>
+    </select>
+
+    <button class="success-button" id="moveButton" onclick="moveSelectedNote()">Move Note to Class 10</button>
+    <button onclick="loadMoveOptions()">Refresh Notes List</button>
+    <div id="moveStatus" class="small"></div>
+  </div>
+</section>
+
+<footer id="siteFooter">
+  © 2026 JAITISH NOTES HUB | JAITISH PRESENTS
+  <p>Learn Today • Lead Tomorrow</p>
+</footer>
+
+<!-- FLOATING THEME BUTTON -->
+<button class="theme-float" onclick="toggleThemePopup()">🎨 THEMES</button>
+
+<div class="theme-popup hidden" id="themePopup">
+  <h3>⚡ CHOOSE YOUR THEME</h3>
+  <div class="theme-grid" id="popupThemeGrid"></div>
+  <button class="theme-close" onclick="toggleThemePopup()">Close</button>
+</div>
+
+<script>
+/* SUPABASE CONNECTION */
+const SUPABASE_URL = "https://sugunifrmpwanzdknnsz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_4freHsuv6nGzu2WcAA-pBA_CJsi655C";
+const ADMIN_UID = "bf6497cd-2e3b-4e0e-8517-242eac754da9";
+const BUCKET = "study-notes";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser = null;
+
+/* 20 THEMES */
+const themes = [
+  ["Cyan","#00eaff"],
+  ["Purple","#a855f7"],
+  ["Pink","#ff1493"],
+  ["Green","#00ff88"],
+  ["Red","#ff4444"],
+  ["Blue","#3388ff"],
+  ["Orange","#ff9900"],
+  ["Yellow","#ffee00"],
+  ["Lime","#aaff00"],
+  ["Aqua","#00ffd5"],
+  ["Violet","#8a2be2"],
+  ["Rose","#ff6688"],
+  ["Gold","#ffd700"],
+  ["White","#ffffff"],
+  ["Sky","#38bdf8"],
+  ["Mint","#98ffcc"],
+  ["Coral","#ff7f50"],
+  ["Magenta","#ff00ff"],
+  ["Emerald","#00c878"],
+  ["Electric","#7b00ff"]
+];
+
+function applyTheme(color){
+  document.documentElement.style.setProperty("--neon",color);
+  localStorage.setItem("studyHubTheme",color);
+}
+
+function buildThemeButtons(containerId){
+  const container = document.getElementById(containerId);
+  themes.forEach(([name,color])=>{
+    const button = document.createElement("button");
+    button.textContent = name;
+    button.style.background = color;
+    button.style.color = "#06101c";
+    button.onclick = ()=>{
+      applyTheme(color);
+    };
+    container.appendChild(button);
+  });
+}
+
+buildThemeButtons("popupThemeGrid");
+
+const savedTheme = localStorage.getItem("studyHubTheme");
+if(savedTheme) applyTheme(savedTheme);
+
+function toggleThemePopup(){
+  document.getElementById("themePopup").classList.toggle("hidden");
+}
+
+/* SAFE TEXT */
+function safeText(value){
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+/* MULTI-PAGE NAVIGATION */
+function goToPage(page, params={}){
+  const url = new URL(window.location.href);
+  url.search = "";
+  url.searchParams.set("page",page);
+  Object.entries(params).forEach(([key,value])=>{
+    if(value !== undefined && value !== null && value !== ""){
+      url.searchParams.set(key,String(value));
+    }
+  });
+  window.location.href = url.toString();
+}
+function goToSubjects(className){ goToPage("subjects",{class:className}); }
+function goToNotes(subject){
+  const params = {subject};
+  const classValue = new URLSearchParams(window.location.search).get("class");
+  if(classValue) params.class = classValue;
+  goToPage("notes",params);
+}
+function goBackFromNotes(){
+  const classValue = document.getElementById("classFilter").value;
+  if(classValue) goToSubjects(classValue);
+  else goToPage("classes");
+}
+function goBackFromPDF(){
+  const params = new URLSearchParams(window.location.search);
+  goToPage("notes",{class:params.get("class")||"",subject:params.get("subject")||""});
+}
+function updateNotesTitle(){
+  const classValue=document.getElementById("classFilter").value;
+  const subjectValue=document.getElementById("subjectFilter").value;
+  let title="📖 NOTES LIBRARY";
+  if(classValue&&subjectValue) title="CLASS "+classValue+" - "+subjectValue.toUpperCase()+" NOTES";
+  else if(classValue) title="CLASS "+classValue+" NOTES";
+  else if(subjectValue) title=subjectValue.toUpperCase()+" NOTES";
+  document.getElementById("notesPageTitle").textContent=title;
+}
+function clearFilters(){ goToPage("notes",{}); }
+function showRouteSections(page){
+  document.querySelectorAll(".site-section").forEach(section=>section.classList.add("hidden"));
+  document.getElementById("siteFooter").classList.remove("hidden");
+  const show=id=>document.getElementById(id)?.classList.remove("hidden");
+  if(page==="home"){show("home");show("classes");}
+  else if(page==="classes") show("classes");
+  else if(page==="subjects") show("subjects");
+  else if(page==="notes") show("notes");
+  else if(page==="pdf") show("pdfViewer");
+  else if(page==="about") show("about");
+  else if(page==="admin") show("adminLogin");
+  else {show("home");show("classes");}
+}
+async function renderRoute(){
+  const params=new URLSearchParams(window.location.search);
+  const page=params.get("page")||"home";
+  showRouteSections(page);
+  if(page==="subjects"){
+    const className=params.get("class")||"";
+    document.getElementById("subjectsPageTitle").textContent=className?"CLASS "+className+" SUBJECTS":"📚 SUBJECTS";
+  }
+  if(page==="notes"){
+    document.getElementById("classFilter").value=params.get("class")||"";
+    document.getElementById("subjectFilter").value=params.get("subject")||"";
+    updateNotesTitle();
+    document.getElementById("backButton").classList.remove("hidden");
+    await loadNotes();
+  }
+  if(page==="pdf") await loadPDFViewer(params.get("id"));
+}
+/* CHAPTER SORTING */
+function getChapterNumber(note){
+  const chapterText = String(note.chapter || "") + " " + String(note.title || "");
+  const match = chapterText.match(/(?:chapter|ch|अध्याय)?\s*[-._#:]?\s*(\d+)/i);
+  return match ? parseInt(match[1],10) : null;
+}
+
+function sortNotesByChapter(notes){
+  return notes.sort((a,b)=>{
+    const numA = getChapterNumber(a);
+    const numB = getChapterNumber(b);
+
+    if(numA !== null && numB !== null && numA !== numB) return numA-numB;
+    if(numA !== null && numB === null) return -1;
+    if(numA === null && numB !== null) return 1;
+
+    const compare = String(a.chapter || "").localeCompare(
+      String(b.chapter || ""),
+      undefined,
+      {numeric:true,sensitivity:"base"}
+    );
+    if(compare !== 0) return compare;
+    return new Date(a.created_at || 0)-new Date(b.created_at || 0);
+  });
+}
+
+/* SUBJECT DISPLAY */
+function displaySubject(subject){
+  if(subject === "Science" || subject === "Science - Physics") return "Physics";
+  if(subject === "Science - Chemistry") return "Chemistry";
+  if(subject === "Science - Biology") return "Biology";
+  return subject;
+}
+
+/* ADMIN UI */
+function updateAdminUI(){
+  const isAdmin = currentUser && currentUser.id === ADMIN_UID;
+  document.getElementById("adminPanel").classList.toggle("hidden",!isAdmin);
+  document.getElementById("movePanel").classList.toggle("hidden",!isAdmin);
+  document.getElementById("loginPanel").classList.toggle("hidden",!!isAdmin);
+
+  if(!isAdmin){
+    document.getElementById("adminEmail").value = "";
+    document.getElementById("adminPassword").value = "";
+  }
+}
+
+/* AUTOMATICALLY MOVE CLASS 9 PHYSICS NOTES TO CLASS 10 AFTER ADMIN LOGIN */
+async function moveClass9PhysicsTo10(){
+  const status = document.getElementById("moveStatus");
+  if(!currentUser || currentUser.id !== ADMIN_UID) return;
+
+  if(status) status.textContent = "Checking wrongly classified Physics notes...";
+
+  try{
+    const {data,error} = await db
+      .from("notes")
+      .update({class_name:"10"})
+      .eq("class_name","9")
+      .or("subject.eq.Physics,subject.eq.Science,subject.eq.Science - Physics")
+      .select("id");
+
+    if(error) throw error;
+
+    const movedCount = data ? data.length : 0;
+    if(status){
+      status.textContent = movedCount > 0
+        ? "✅ " + movedCount + " Class 9 Physics note(s) moved to Class 10."
+        : "✅ No Class 9 Physics notes needed moving.";
+    }
+
+    await loadMoveOptions();
+    await loadNotes();
+  }catch(error){
+    if(status){
+      status.textContent = "Automatic move could not complete: " + error.message +
+        " | Supabase UPDATE permission may be required.";
+    }
+  }
+}
+
+/* LOGIN */
+async function adminLogin(){
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const status = document.getElementById("loginStatus");
+
+  if(!email || !password){
+    status.textContent = "Please enter email and password.";
+    return;
+  }
+
+  status.textContent = "Logging in...";
+
+  const {data,error} = await db.auth.signInWithPassword({email,password});
+
+  if(error){
+    status.textContent = "Login failed: " + error.message;
+    return;
+  }
+
+  if(data.user.id !== ADMIN_UID){
+    await db.auth.signOut();
+    currentUser = null;
+    updateAdminUI();
+    status.textContent = "Access denied. This account is not the authorized admin.";
+    return;
+  }
+
+  currentUser = data.user;
+  updateAdminUI();
+  status.textContent = "";
+  await moveClass9PhysicsTo10();
+}
+
+/* LOGOUT */
+async function adminLogout(){
+  await db.auth.signOut();
+  currentUser = null;
+  updateAdminUI();
+  document.getElementById("loginStatus").textContent = "Logged out.";
+}
+
+/* SESSION */
+async function checkSession(){
+  const {data,error} = await db.auth.getSession();
+  if(error){
+    console.error(error);
+    return;
+  }
+
+  currentUser = data.session?.user ?? null;
+
+  if(currentUser && currentUser.id !== ADMIN_UID){
+    await db.auth.signOut();
+    currentUser = null;
+  }
+
+  updateAdminUI();
+
+  if(currentUser) await moveClass9PhysicsTo10();
+}
+
+/* UPLOAD PDF */
+async function uploadPDF(){
+  const status = document.getElementById("uploadStatus");
+  const button = document.getElementById("uploadButton");
+
+  if(!currentUser || currentUser.id !== ADMIN_UID){
+    status.textContent = "Admin access required.";
+    return;
+  }
+
+  const className = document.getElementById("uploadClass").value;
+  const subject = document.getElementById("uploadSubject").value;
+  const chapter = document.getElementById("uploadChapter").value.trim();
+  const title = document.getElementById("uploadTitle").value.trim();
+  const file = document.getElementById("uploadFile").files[0];
+
+  if(!chapter || !title || !file){
+    status.textContent = "Please fill all fields and select a PDF.";
+    return;
+  }
+
+  if(file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")){
+    status.textContent = "Only PDF files are allowed.";
+    return;
+  }
+
+  button.disabled = true;
+  status.textContent = "Uploading PDF... Please wait.";
+
+  const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const filePath = ADMIN_UID + "/" + Date.now() + "-" + cleanName;
+
+  try{
+    const {error:uploadError} = await db.storage.from(BUCKET).upload(
+      filePath,file,{contentType:"application/pdf",upsert:false}
+    );
+    if(uploadError) throw uploadError;
+
+    const {error:insertError} = await db.from("notes").insert([{
+      class_name:className,
+      subject:subject,
+      chapter:chapter,
+      title:title,
+      file_path:filePath
+    }]);
+
+    if(insertError){
+      await db.storage.from(BUCKET).remove([filePath]);
+      throw insertError;
+    }
+
+    status.textContent = "PDF uploaded successfully!";
+    document.getElementById("uploadChapter").value = "";
+    document.getElementById("uploadTitle").value = "";
+    document.getElementById("uploadFile").value = "";
+
+    await loadNotes();
+    await loadMoveOptions();
+
+  }catch(error){
+    status.textContent = "Upload failed: " + error.message;
+  }finally{
+    button.disabled = false;
+  }
+}
+
+/* LOAD CLASS 9 NOTES INTO MOVE SELECT */
+async function loadMoveOptions(){
+  const select = document.getElementById("moveNoteSelect");
+  const status = document.getElementById("moveStatus");
+
+  if(!currentUser || currentUser.id !== ADMIN_UID) return;
+
+  select.innerHTML = '<option value="">Loading...</option>';
+
+  const {data,error} = await db
+    .from("notes")
+    .select("id,class_name,subject,chapter,title")
+    .eq("class_name","9")
+    .order("created_at",{ascending:true});
+
+  if(error){
+    select.innerHTML = '<option value="">Could not load notes</option>';
+    status.textContent = "Load error: " + error.message;
+    return;
+  }
+
+  if(!data || data.length === 0){
+    select.innerHTML = '<option value="">No Class 9 notes found</option>';
+    status.textContent = "There are no notes in Class 9.";
+    return;
+  }
+
+  select.innerHTML = '<option value="">-- Select a note --</option>';
+
+  data.forEach(note=>{
+    const option = document.createElement("option");
+    option.value = note.id;
+    option.textContent =
+      note.title + " | " + note.chapter + " | " + displaySubject(note.subject);
+    select.appendChild(option);
+  });
+
+  status.textContent = "Select the incorrectly uploaded PDF from this list.";
+}
+
+/* MOVE SELECTED NOTE TO CLASS 10 */
+async function moveSelectedNote(){
+  const status = document.getElementById("moveStatus");
+  const button = document.getElementById("moveButton");
+  const noteId = document.getElementById("moveNoteSelect").value;
+  const targetClass = document.getElementById("moveTargetClass").value;
+
+  if(!currentUser || currentUser.id !== ADMIN_UID){
+    status.textContent = "Admin access required.";
+    return;
+  }
+
+  if(!noteId){
+    status.textContent = "Please select the note you want to move.";
+    return;
+  }
+
+  if(!confirm("Selected note ko Class 10 mein move karna hai?")) return;
+
+  button.disabled = true;
+  status.textContent = "Moving note...";
+
+  try{
+    const {data,error} = await db
+      .from("notes")
+      .update({class_name:targetClass})
+      .eq("id",noteId)
+      .eq("class_name","9")
+      .select("id");
+
+    if(error) throw error;
+
+    if(!data || data.length === 0){
+      throw new Error("No note was updated. Check the database UPDATE permission.");
+    }
+
+    status.textContent = "✅ Note successfully moved to Class 10!";
+    await loadMoveOptions();
+    await loadNotes();
+
+  }catch(error){
+    status.textContent = "Move failed: " + error.message +
+      " | Supabase UPDATE permission may be required.";
+  }finally{
+    button.disabled = false;
+  }
+}
+
+/* LOAD PUBLIC NOTES */
+async function loadNotes(){
+  const container = document.getElementById("notesList");
+  const classValue = document.getElementById("classFilter").value;
+  const subjectValue = document.getElementById("subjectFilter").value;
+
+  container.innerHTML = '<div class="card">Loading notes...</div>';
+
+  try{
+    let query = db
+      .from("notes")
+      .select("id,class_name,subject,chapter,title,file_path,created_at");
+
+    if(classValue){
+      query = query.eq("class_name",classValue);
+    }
+
+    if(subjectValue){
+      if(subjectValue === "Physics"){
+        query = query.or(
+          "subject.eq.Physics,subject.eq.Science,subject.eq.Science - Physics"
+        );
+      }else{
+        query = query.eq("subject",subjectValue);
+      }
+    }
+
+    const {data,error} = await query;
+    if(error) throw error;
+
+    if(!data || data.length === 0){
+      container.innerHTML = `
+        <div class="card no-notes">
+          <h3>📂 No Notes Available</h3>
+          <p>इस विषय या कक्षा के Notes अभी उपलब्ध नहीं हैं।</p>
+          <p>Notes upload होने पर यहाँ दिखाई देंगे।</p>
+        </div>`;
+      return;
+    }
+
+    const sortedNotes = sortNotesByChapter(data);
+    container.innerHTML = "";
+
+    for(const note of sortedNotes){
+      const {data:urlData,error:urlError} = await db.storage
+        .from(BUCKET)
+        .createSignedUrl(note.file_path,3600);
+
+      const card = document.createElement("div");
+      card.className = "note-card";
+
+      const currentParams = new URLSearchParams(window.location.search);
+      const pdfPageURL = new URL(window.location.href);
+      pdfPageURL.search = "";
+      pdfPageURL.searchParams.set("page","pdf");
+      pdfPageURL.searchParams.set("id",String(note.id));
+      if(currentParams.get("class")) pdfPageURL.searchParams.set("class",currentParams.get("class"));
+      if(currentParams.get("subject")) pdfPageURL.searchParams.set("subject",currentParams.get("subject"));
+      const downloadHTML = urlError
+        ? '<p>PDF link is temporarily unavailable.</p>'
+        : `<a class="btn" href="${safeText(pdfPageURL.toString())}">📖 View PDF</a>`;
+
+      card.innerHTML = `
+        <h3>📘 ${safeText(note.title)}</h3>
+        <p><b>कक्षा:</b> ${safeText(note.class_name)}</p>
+        <p><b>विषय:</b> ${safeText(displaySubject(note.subject))}</p>
+        <p><b>अध्याय:</b> ${safeText(note.chapter)}</p>
+        ${downloadHTML}
+      `;
+      container.appendChild(card);
+    }
+
+  }catch(error){
+    container.innerHTML = `
+      <div class="card no-notes">
+        <h3>Unable to load notes</h3>
+        <p>${safeText(error.message)}</p>
+      </div>`;
+  }
+}
+
+/* PDF VIEWER PAGE */
+async function loadPDFViewer(noteId){
+  const info=document.getElementById("pdfInfo");
+  const frame=document.getElementById("pdfFrame");
+  const openTab=document.getElementById("pdfOpenTab");
+  frame.removeAttribute("src");
+  openTab.removeAttribute("href");
+  if(!noteId){info.textContent="PDF note ID is missing.";return;}
+  info.textContent="Loading PDF...";
+  try{
+    const {data:note,error}=await db.from("notes")
+      .select("id,class_name,subject,chapter,title,file_path")
+      .eq("id",noteId).single();
+    if(error) throw error;
+    const {data:urlData,error:urlError}=await db.storage.from(BUCKET)
+      .createSignedUrl(note.file_path,3600);
+    if(urlError) throw urlError;
+    document.getElementById("pdfPageTitle").textContent=note.title||"PDF VIEWER";
+    info.textContent="Class "+note.class_name+" • "+displaySubject(note.subject)+" • "+(note.chapter||"");
+    frame.src=urlData.signedUrl+"#toolbar=1&navpanes=0&view=FitH";
+    openTab.href=urlData.signedUrl;
+    openTab.textContent="Open PDF in New Tab";
+  }catch(error){info.textContent="PDF load failed: "+error.message;}
+}
+
+/* START */
+checkSession();
+renderRoute();
+</script>
+</body>
+</html>
