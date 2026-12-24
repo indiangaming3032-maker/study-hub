@@ -13,12 +13,8 @@
 
 <style>
 :root{
- --neon:#00eaff;
- --neon2:#7b00ff;
- --bg:#03040b;
- --card:#101426;
- --text:#fff;
- --muted:#b8c5df;
+ --neon:#00eaff;--neon2:#7b00ff;--bg:#03040b;
+ --card:#101426;--text:#fff;--muted:#b8c5df;
 }
 *{box-sizing:border-box}
 body{
@@ -72,21 +68,14 @@ label{display:block;text-align:left;color:var(--muted)}
 .note-card{overflow-wrap:anywhere}
 .no-notes{grid-column:1/-1;text-align:center;padding:30px}
 .back-button{background:#00c878;color:#001b10}
-.danger-button{background:#ff3155;border-color:#ff3155}
 .success-button{background:#00c878;color:#001b10}
-
-/* TOP PROFILE */
-.profile-top{
- text-align:center;padding:30px 15px 10px;
-}
+.profile-top{text-align:center;padding:30px 15px 10px}
 .profile-top img{
  width:145px;height:145px;object-fit:cover;border-radius:50%;
  border:3px solid var(--neon);box-shadow:0 0 22px var(--neon);
 }
 .profile-top h2{margin:12px 0 5px}
 .profile-top p{color:var(--muted);margin:5px}
-
-/* ABOUT FOUNDER */
 .founder{
  max-width:650px;margin:20px auto;text-align:center;
  background:linear-gradient(145deg,#111a31,#090e1d);
@@ -100,12 +89,7 @@ label{display:block;text-align:left;color:var(--muted)}
 #pdfFrame{width:100%;height:75vh;border:1px solid var(--neon);border-radius:12px;background:white}
 .pdf-tools{text-align:center;margin:12px}
 footer{text-align:center;padding:25px;border-top:1px solid var(--neon);color:var(--muted)}
-
-/* CORNER THEME BUTTON */
-.theme-float{
- position:fixed;right:18px;bottom:18px;z-index:300;
- border-radius:30px;
-}
+.theme-float{position:fixed;right:18px;bottom:18px;z-index:300;border-radius:30px}
 .theme-popup{
  position:fixed;right:18px;bottom:80px;z-index:299;
  width:min(340px,calc(100vw - 36px));max-height:65vh;overflow-y:auto;
@@ -116,7 +100,6 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--neon);color:var
 .theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .theme-grid button{width:100%;margin:0;color:#06101c}
 .theme-close{width:100%;background:#252c43}
-
 @media(max-width:600px){
  header{justify-content:center}
  nav{justify-content:center}
@@ -139,11 +122,7 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--neon);color:var
 </header>
 
 <main>
-
-<!-- HOME -->
 <div id="homePage" class="page">
-
- <!-- PROFILE PHOTO AT TOP -->
  <div class="profile-top">
   <img src="jaitish.jpg" alt="JAITISH Founder">
   <h2>JAITISH</h2>
@@ -163,13 +142,11 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--neon);color:var
   <h2>📘 CHOOSE YOUR CLASS</h2>
   <div class="grid">
    <div class="card">
-    <h3>CLASS 9</h3>
-    <p>Class 9 Study Materials</p>
+    <h3>CLASS 9</h3><p>Class 9 Study Materials</p>
     <button onclick="openClass('9')">Explore Class 9</button>
    </div>
    <div class="card">
-    <h3>CLASS 10</h3>
-    <p>Class 10 Study Materials</p>
+    <h3>CLASS 10</h3><p>Class 10 Study Materials</p>
     <button onclick="openClass('10')">Explore Class 10</button>
    </div>
   </div>
@@ -193,7 +170,6 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--neon);color:var
  </section>
 </div>
 
-<!-- CLASS PAGE -->
 <div id="classPage" class="page hidden">
  <section>
   <button class="back-button" onclick="goHome()">← Home</button>
@@ -202,7 +178,6 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--neon);color:var
  </section>
 </div>
 
-<!-- SUBJECT PAGE -->
 <div id="subjectPage" class="page hidden">
  <section>
   <button class="back-button" onclick="backToClass()">← Back to Subjects</button>
@@ -211,7 +186,6 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--neon);color:var
  </section>
 </div>
 
-<!-- ALL NOTES PAGE -->
 <div id="allNotesPage" class="page hidden">
  <section>
   <button class="back-button" onclick="goHome()">← Home</button>
@@ -236,7 +210,6 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--neon);color:var
  </section>
 </div>
 
-<!-- PDF VIEWER -->
 <div id="pdfPage" class="page hidden">
  <section>
   <button class="back-button" onclick="backFromPDF()">← Back to Notes</button>
@@ -248,7 +221,6 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--neon);color:var
  </section>
 </div>
 
-<!-- ABOUT PAGE -->
 <div id="aboutPage" class="page hidden">
  <section>
   <button class="back-button" onclick="goHome()">← Home</button>
@@ -259,13 +231,11 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--neon);color:var
   </div>
   <div class="founder">
    <img src="jaitish.jpg" alt="JAITISH Founder">
-   <h3>JAITISH</h3>
-   <p>Founder</p>
+   <h3>JAITISH</h3><p>Founder</p>
   </div>
  </section>
 </div>
 
-<!-- ADMIN PAGE -->
 <div id="adminPage" class="page hidden">
  <section>
   <button class="back-button" onclick="goHome()">← Home</button>
@@ -280,17 +250,14 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--neon);color:var
    <div id="loginStatus" class="small"></div>
   </div>
 
-  <!-- ADMIN UPLOAD -->
   <div class="panel hidden" id="adminPanel">
    <h3 style="color:var(--neon);text-align:center">⚡ ADMIN PDF UPLOAD</h3>
    <p class="small">Only authorized administrator can upload notes.</p>
-
    <label>Class</label>
    <select id="uploadClass">
     <option value="9">Class 9</option>
     <option value="10">Class 10</option>
    </select>
-
    <label>Subject</label>
    <select id="uploadSubject">
     <option>Physics</option><option>Chemistry</option>
@@ -298,22 +265,17 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--neon);color:var
     <option>Hindi</option><option>English</option>
     <option>Social Science</option>
    </select>
-
    <label>Chapter Name</label>
    <input id="uploadChapter" placeholder="Chapter name">
-
    <label>PDF Title</label>
    <input id="uploadTitle" placeholder="PDF title">
-
    <label>Select PDF</label>
    <input id="uploadFile" type="file" accept="application/pdf,.pdf">
-
    <button id="uploadButton" onclick="uploadPDF()">Upload PDF</button>
    <button class="danger-button" onclick="adminLogout()">Logout</button>
    <div id="uploadStatus" class="small"></div>
   </div>
 
-  <!-- MOVE NOTES -->
   <div class="panel hidden" id="movePanel">
    <h3 style="color:var(--neon);text-align:center">🔄 MOVE CLASS 9 NOTES TO CLASS 10</h3>
    <label>Select Class 9 Note</label>
@@ -324,22 +286,6 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--neon);color:var
    <button onclick="loadMoveOptions()">Refresh List</button>
    <div id="moveStatus" class="small"></div>
   </div>
-
-  <!-- DELETE NOTES: ADMIN ONLY -->
-  <div class="panel hidden" id="deletePanel">
-   <h3 style="color:#ff5577;text-align:center">🗑️ ADMIN DELETE NOTES</h3>
-   <p class="small">यह विकल्प सिर्फ Admin Login के बाद दिखाई देता है। हटाने से पहले Note का नाम जाँच लें।</p>
-
-   <label>Select Note to Delete</label>
-   <select id="deleteNoteSelect">
-    <option value="">Loading notes...</option>
-   </select>
-
-   <button onclick="loadDeleteOptions()">🔄 Refresh Notes</button>
-   <button class="danger-button" id="deleteButton" onclick="deleteSelectedNote()">🗑️ DELETE SELECTED NOTE</button>
-   <div id="deleteStatus" class="small"></div>
-  </div>
-
  </section>
 </div>
 </main>
@@ -349,7 +295,6 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--neon);color:var
  <p>Learn Today • Lead Tomorrow</p>
 </footer>
 
-<!-- CORNER THEME BUTTON -->
 <button class="theme-float" onclick="toggleThemePopup()">🎨 THEMES</button>
 <div class="theme-popup hidden" id="themePopup">
  <h3>⚡ CHOOSE YOUR THEME</h3>
@@ -358,12 +303,10 @@ footer{text-align:center;padding:25px;border-top:1px solid var(--neon);color:var
 </div>
 
 <script>
-/* SUPABASE CONNECTION */
 const SUPABASE_URL="https://sugunifrmpwanzdknnsz.supabase.co";
 const SUPABASE_KEY="sb_publishable_4freHsuv6nGzu2WcAA-pBA_CJsi655C";
 const ADMIN_UID="bf6497cd-2e3b-4e0e-8517-242eac754da9";
 const BUCKET="study-notes";
-
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null;
@@ -371,7 +314,6 @@ let selectedClass="9";
 let selectedSubject="Physics";
 let lastNotesPage="subjectPage";
 
-/* THEMES */
 const themes=[
  ["Cyan","#00eaff"],["Purple","#a855f7"],["Pink","#ff1493"],
  ["Green","#00ff88"],["Red","#ff4444"],["Blue","#3388ff"],
@@ -386,35 +328,28 @@ function applyTheme(color){
  document.documentElement.style.setProperty("--neon",color);
  localStorage.setItem("studyHubTheme",color);
 }
-
 function buildThemeButtons(id){
  const box=document.getElementById(id);
  themes.forEach(([name,color])=>{
   const b=document.createElement("button");
-  b.textContent=name;
-  b.style.background=color;
+  b.textContent=name;b.style.background=color;
   b.onclick=()=>applyTheme(color);
   box.appendChild(b);
  });
 }
-
 buildThemeButtons("popupThemeGrid");
-
 const savedTheme=localStorage.getItem("studyHubTheme");
 if(savedTheme)applyTheme(savedTheme);
-
 function toggleThemePopup(){
  document.getElementById("themePopup").classList.toggle("hidden");
 }
 
-/* PAGE NAVIGATION */
 function showPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
  document.getElementById(id).classList.remove("hidden");
  document.getElementById("siteFooter").classList.toggle("hidden",id!=="homePage");
  window.scrollTo({top:0,behavior:"smooth"});
 }
-
 function goHome(){showPage("homePage")}
 function showClasses(){openClass("9")}
 function showAbout(){showPage("aboutPage")}
@@ -423,7 +358,6 @@ function showAdmin(){showPage("adminPage")}
 function openClass(className){
  selectedClass=className;
  document.getElementById("classTitle").textContent="CLASS "+className+" - CHOOSE SUBJECT";
-
  const subjects=[
   ["⚡ Physics","Physics","भौतिक विज्ञान"],
   ["🧪 Chemistry","Chemistry","रसायन विज्ञान"],
@@ -433,69 +367,46 @@ function openClass(className){
   ["🔤 English","English","अंग्रेज़ी"],
   ["🌍 Social Science","Social Science","सामाजिक विज्ञान"]
  ];
-
  const grid=document.getElementById("subjectGrid");
  grid.innerHTML="";
-
  subjects.forEach(([name,value,desc])=>{
-  const card=document.createElement("div");
-  card.className="card";
-
-  const h=document.createElement("h3");
-  h.textContent=name;
-
-  const p=document.createElement("p");
-  p.textContent=desc;
-
-  const b=document.createElement("button");
-  b.textContent="Open";
+  const card=document.createElement("div");card.className="card";
+  const h=document.createElement("h3");h.textContent=name;
+  const p=document.createElement("p");p.textContent=desc;
+  const b=document.createElement("button");b.textContent="Open";
   b.onclick=()=>openSubject(value);
-
-  card.append(h,p,b);
-  grid.appendChild(card);
+  card.append(h,p,b);grid.appendChild(card);
  });
-
  showPage("classPage");
 }
-
 function openSubject(subject){
  selectedSubject=subject;
  document.getElementById("subjectTitle").textContent=
   "CLASS "+selectedClass+" - "+subject.toUpperCase();
-
- showPage("subjectPage");
- loadSubjectNotes();
+ showPage("subjectPage");loadSubjectNotes();
 }
-
 function backToClass(){openClass(selectedClass)}
-
 function showAllNotes(){
  document.getElementById("classFilter").value="";
  document.getElementById("subjectFilter").value="";
- showPage("allNotesPage");
- loadAllNotes();
+ showPage("allNotesPage");loadAllNotes();
 }
-
-/* HELPERS */
 function safeText(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
  })[c]);
 }
-
 function displaySubject(subject){
  if(subject==="Science"||subject==="Science - Physics")return "Physics";
  if(subject==="Science - Chemistry")return "Chemistry";
  if(subject==="Science - Biology")return "Biology";
  return subject;
 }
-
 function getChapterNumber(note){
  const t=String(note.chapter||"")+" "+String(note.title||"");
  const m=t.match(/(?:chapter|ch|अध्याय)?\s*[-._#:]?\s*(\d+)/i);
  return m?parseInt(m[1],10):null;
 }
-
 function sortNotes(notes){
  return notes.sort((a,b)=>{
   const x=getChapterNumber(a),y=getChapterNumber(b);
@@ -507,103 +418,60 @@ function sortNotes(notes){
   );
  });
 }
-
 function makeNoteCard(note,url){
- const card=document.createElement("div");
- card.className="note-card";
-
- const h=document.createElement("h3");
- h.textContent="📘 "+note.title;
-
- const p1=document.createElement("p");
- p1.textContent="कक्षा: "+note.class_name;
-
- const p2=document.createElement("p");
- p2.textContent="विषय: "+displaySubject(note.subject);
-
- const p3=document.createElement("p");
- p3.textContent="अध्याय: "+note.chapter;
-
- const b=document.createElement("button");
- b.textContent="📖 Read PDF";
+ const card=document.createElement("div");card.className="note-card";
+ const h=document.createElement("h3");h.textContent="📘 "+note.title;
+ const p1=document.createElement("p");p1.textContent="कक्षा: "+note.class_name;
+ const p2=document.createElement("p");p2.textContent="विषय: "+displaySubject(note.subject);
+ const p3=document.createElement("p");p3.textContent="अध्याय: "+note.chapter;
+ const b=document.createElement("button");b.textContent="📖 Read PDF";
  b.onclick=()=>openPDF(note.title,url);
-
- const d=document.createElement("a");
- d.className="btn";
- d.textContent="📥 Download";
- d.href=url;
- d.target="_blank";
- d.rel="noopener";
-
- card.append(h,p1,p2,p3,b,d);
- return card;
+ const d=document.createElement("a");d.className="btn";
+ d.textContent="📥 Download";d.href=url;d.target="_blank";d.rel="noopener";
+ card.append(h,p1,p2,p3,b,d);return card;
 }
-
 function openPDF(title,url){
- lastNotesPage=document.querySelector("#subjectPage:not(.hidden)")
-  ?"subjectPage":"allNotesPage";
-
+ lastNotesPage=document.querySelector("#subjectPage:not(.hidden)")?"subjectPage":"allNotesPage";
  document.getElementById("pdfTitle").textContent=title;
  document.getElementById("pdfFrame").src=url+"#toolbar=1";
  document.getElementById("pdfDownload").href=url;
  showPage("pdfPage");
 }
-
 function backFromPDF(){
  document.getElementById("pdfFrame").src="about:blank";
  showPage(lastNotesPage);
 }
 
-/* NOTES QUERY */
 async function getNotes(className,subject){
- let q=db.from("notes").select(
-  "id,class_name,subject,chapter,title,file_path,created_at"
- );
-
+ let q=db.from("notes").select("id,class_name,subject,chapter,title,file_path,created_at");
  if(className)q=q.eq("class_name",className);
-
  if(subject){
   if(subject==="Physics"){
    q=q.or("subject.eq.Physics,subject.eq.Science,subject.eq.Science - Physics");
-  }else{
-   q=q.eq("subject",subject);
-  }
+  }else q=q.eq("subject",subject);
  }
-
  const {data,error}=await q;
  if(error)throw error;
-
  return sortNotes(data||[]);
 }
-
 async function renderNotes(notes,container){
  container.innerHTML="";
-
  if(!notes.length){
-  container.innerHTML=
-   '<div class="card no-notes"><h3>📂 No Notes Available</h3><p>इस कक्षा या विषय के Notes अभी उपलब्ध नहीं हैं।</p></div>';
+  container.innerHTML='<div class="card no-notes"><h3>📂 No Notes Available</h3><p>इस कक्षा या विषय के Notes अभी उपलब्ध नहीं हैं।</p></div>';
   return;
  }
-
  for(const note of notes){
-  const {data,error}=await db.storage.from(BUCKET)
-   .createSignedUrl(note.file_path,3600);
-
+  const {data,error}=await db.storage.from(BUCKET).createSignedUrl(note.file_path,3600);
   if(error||!data?.signedUrl)continue;
-
   container.appendChild(makeNoteCard(note,data.signedUrl));
  }
-
  if(!container.children.length){
-  container.innerHTML=
-   '<div class="card no-notes"><h3>PDF link unavailable</h3><p>Please try again later.</p></div>';
+  container.innerHTML='<div class="card no-notes"><h3>PDF link unavailable</h3><p>Please try again later.</p></div>';
  }
 }
-
 async function loadSubjectNotes(){
  const box=document.getElementById("subjectNotes");
  box.innerHTML='<div class="card">Loading notes...</div>';
-
  try{
   const notes=await getNotes(selectedClass,selectedSubject);
   await renderNotes(notes,box);
@@ -611,11 +479,9 @@ async function loadSubjectNotes(){
   box.innerHTML='<div class="card">Error: '+safeText(e.message)+'</div>';
  }
 }
-
 async function loadAllNotes(){
  const box=document.getElementById("allNotesList");
  box.innerHTML='<div class="card">Loading notes...</div>';
-
  try{
   const notes=await getNotes(
    document.getElementById("classFilter").value,
@@ -627,95 +493,55 @@ async function loadAllNotes(){
  }
 }
 
-/* ADMIN UI */
+/* ADMIN ACCESS */
 function isAdmin(){
  return !!currentUser&&currentUser.id===ADMIN_UID;
 }
-
 function updateAdminUI(){
  const yes=isAdmin();
-
  document.getElementById("adminPanel").classList.toggle("hidden",!yes);
  document.getElementById("movePanel").classList.toggle("hidden",!yes);
- document.getElementById("deletePanel").classList.toggle("hidden",!yes);
  document.getElementById("loginPanel").classList.toggle("hidden",yes);
 }
 
-/* ADMIN LOGIN */
 async function adminLogin(){
  const email=document.getElementById("adminEmail").value.trim();
  const password=document.getElementById("adminPassword").value;
  const status=document.getElementById("loginStatus");
-
  if(!email||!password){
-  status.textContent="Please enter email and password.";
-  return;
+  status.textContent="Please enter email and password.";return;
  }
-
  status.textContent="Logging in...";
-
  const {data,error}=await db.auth.signInWithPassword({email,password});
-
- if(error){
-  status.textContent="Login failed: "+error.message;
-  return;
- }
-
+ if(error){status.textContent="Login failed: "+error.message;return;}
  if(data.user.id!==ADMIN_UID){
-  await db.auth.signOut();
-  currentUser=null;
-  updateAdminUI();
-  status.textContent="Access denied.";
-  return;
+  await db.auth.signOut();currentUser=null;updateAdminUI();
+  status.textContent="Access denied.";return;
  }
-
- currentUser=data.user;
- updateAdminUI();
+ currentUser=data.user;updateAdminUI();
  status.textContent="Admin login successful!";
-
  await loadMoveOptions();
- await loadDeleteOptions();
 }
-
 async function adminLogout(){
- await db.auth.signOut();
- currentUser=null;
- updateAdminUI();
+ await db.auth.signOut();currentUser=null;updateAdminUI();
  document.getElementById("loginStatus").textContent="Logged out.";
 }
-
 async function checkSession(){
  const {data,error}=await db.auth.getSession();
-
- if(error){
-  console.error(error);
-  return;
- }
-
+ if(error){console.error(error);return;}
  currentUser=data.session?.user??null;
-
  if(currentUser&&currentUser.id!==ADMIN_UID){
-  await db.auth.signOut();
-  currentUser=null;
+  await db.auth.signOut();currentUser=null;
  }
-
  updateAdminUI();
-
- if(isAdmin()){
-  await loadMoveOptions();
-  await loadDeleteOptions();
- }
+ if(isAdmin())await loadMoveOptions();
 }
 
-/* UPLOAD PDF */
+/* ADMIN ONLY PDF UPLOAD */
 async function uploadPDF(){
  const status=document.getElementById("uploadStatus");
  const button=document.getElementById("uploadButton");
-
- if(!isAdmin()){
-  status.textContent="Admin access required.";
-  return;
- }
+ if(!isAdmin()){status.textContent="Admin access required.";return;}
 
  const className=document.getElementById("uploadClass").value;
  const subject=document.getElementById("uploadSubject").value;
@@ -724,18 +550,13 @@ async function uploadPDF(){
  const file=document.getElementById("uploadFile").files[0];
 
  if(!chapter||!title||!file){
-  status.textContent="Please fill all fields and select a PDF.";
-  return;
+  status.textContent="Please fill all fields and select a PDF.";return;
  }
-
  if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){
-  status.textContent="Only PDF files are allowed.";
-  return;
+  status.textContent="Only PDF files are allowed.";return;
  }
 
- button.disabled=true;
- status.textContent="Uploading PDF...";
-
+ button.disabled=true;status.textContent="Uploading PDF...";
  const clean=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
  const path=ADMIN_UID+"/"+Date.now()+"-"+clean;
 
@@ -743,31 +564,21 @@ async function uploadPDF(){
   const {error:upError}=await db.storage.from(BUCKET).upload(
    path,file,{contentType:"application/pdf",upsert:false}
   );
-
   if(upError)throw upError;
 
   const {error:inError}=await db.from("notes").insert([{
-   class_name:className,
-   subject,
-   chapter,
-   title,
-   file_path:path
+   class_name:className,subject,chapter,title,file_path:path
   }]);
-
   if(inError){
    await db.storage.from(BUCKET).remove([path]);
    throw inError;
   }
 
   status.textContent="PDF uploaded successfully!";
-
   document.getElementById("uploadChapter").value="";
   document.getElementById("uploadTitle").value="";
   document.getElementById("uploadFile").value="";
-
   await loadMoveOptions();
-  await loadDeleteOptions();
-
  }catch(e){
   status.textContent="Upload failed: "+e.message;
  }finally{
@@ -775,13 +586,11 @@ async function uploadPDF(){
  }
 }
 
-/* MOVE CLASS 9 TO CLASS 10 */
+/* MOVE CLASS 9 NOTES TO CLASS 10 - ADMIN ONLY */
 async function loadMoveOptions(){
  if(!isAdmin())return;
-
  const select=document.getElementById("moveNoteSelect");
  const status=document.getElementById("moveStatus");
-
  select.innerHTML='<option value="">Loading...</option>';
 
  const {data,error}=await db.from("notes")
@@ -791,60 +600,34 @@ async function loadMoveOptions(){
 
  if(error){
   select.innerHTML='<option value="">Could not load notes</option>';
-  status.textContent=error.message;
-  return;
+  status.textContent=error.message;return;
  }
-
  select.innerHTML='<option value="">-- Select a note --</option>';
-
  (data||[]).forEach(n=>{
   const o=document.createElement("option");
   o.value=n.id;
   o.textContent=n.title+" | "+n.chapter+" | "+displaySubject(n.subject);
   select.appendChild(o);
  });
-
  if(!data?.length)status.textContent="No Class 9 notes found.";
 }
-
 async function moveSelectedNote(){
  const status=document.getElementById("moveStatus");
  const button=document.getElementById("moveButton");
  const id=document.getElementById("moveNoteSelect").value;
-
- if(!isAdmin()){
-  status.textContent="Admin access required.";
-  return;
- }
-
- if(!id){
-  status.textContent="Please select a note.";
-  return;
- }
-
+ if(!isAdmin()){status.textContent="Admin access required.";return;}
+ if(!id){status.textContent="Please select a note.";return;}
  if(!confirm("Selected note ko Class 10 mein move karna hai?"))return;
 
- button.disabled=true;
- status.textContent="Moving note...";
-
+ button.disabled=true;status.textContent="Moving note...";
  try{
   const {data,error}=await db.from("notes")
    .update({class_name:"10"})
-   .eq("id",id)
-   .eq("class_name","9")
-   .select("id");
-
+   .eq("id",id).eq("class_name","9").select("id");
   if(error)throw error;
-
-  if(!data?.length){
-   throw new Error("No note updated. Check Supabase UPDATE permission.");
-  }
-
+  if(!data?.length)throw new Error("No note updated. Check Supabase UPDATE permission.");
   status.textContent="Note successfully moved to Class 10!";
-
   await loadMoveOptions();
-  await loadDeleteOptions();
-
  }catch(e){
   status.textContent="Move failed: "+e.message;
  }finally{
@@ -852,110 +635,6 @@ async function moveSelectedNote(){
  }
 }
 
-/* ADMIN ONLY: LOAD NOTES FOR DELETION */
-async function loadDeleteOptions(){
- if(!isAdmin())return;
-
- const select=document.getElementById("deleteNoteSelect");
- const status=document.getElementById("deleteStatus");
-
- select.innerHTML='<option value="">Loading notes...</option>';
- status.textContent="";
-
- const {data,error}=await db.from("notes")
-  .select("id,class_name,subject,chapter,title")
-  .order("created_at",{ascending:false});
-
- if(error){
-  select.innerHTML='<option value="">Could not load notes</option>';
-  status.textContent="Error: "+error.message;
-  return;
- }
-
- select.innerHTML='<option value="">-- Select a note to delete --</option>';
-
- (data||[]).forEach(note=>{
-  const option=document.createElement("option");
-  option.value=note.id;
-  option.textContent=
-   "Class "+note.class_name+" | "+displaySubject(note.subject)+
-   " | "+note.chapter+" | "+note.title;
-  select.appendChild(option);
- });
-
- if(!data?.length){
-  status.textContent="No notes available to delete.";
- }
-}
-
-/* ADMIN ONLY: DELETE SELECTED NOTE */
-async function deleteSelectedNote(){
- const status=document.getElementById("deleteStatus");
- const button=document.getElementById("deleteButton");
- const noteId=document.getElementById("deleteNoteSelect").value;
-
- if(!isAdmin()){
-  status.textContent="Admin access required.";
-  return;
- }
-
- if(!noteId){
-  status.textContent="Please select a note first.";
-  return;
- }
-
- const selectedText=document.getElementById("deleteNoteSelect")
-  .selectedOptions[0]?.textContent||"this note";
-
- if(!confirm("Are you sure you want to permanently delete:\n"+selectedText+"?")){
-  return;
- }
-
- button.disabled=true;
- status.textContent="Deleting note...";
-
- try{
-  /* First find the exact file path */
-  const {data:note,error:findError}=await db.from("notes")
-   .select("id,file_path")
-   .eq("id",noteId)
-   .single();
-
-  if(findError)throw findError;
-
-  /* Delete the database record */
-  const {data:deleted,error:deleteError}=await db.from("notes")
-   .delete()
-   .eq("id",noteId)
-   .select("id");
-
-  if(deleteError)throw deleteError;
-
-  if(!deleted?.length){
-   throw new Error("Note was not deleted. Check Supabase DELETE permission.");
-  }
-
-  /* Remove its PDF from Storage */
-  const {error:storageError}=await db.storage.from(BUCKET)
-   .remove([note.file_path]);
-
-  if(storageError){
-   status.textContent="Note record deleted, but PDF file cleanup failed: "+storageError.message;
-  }else{
-   status.textContent="Selected note and its PDF deleted successfully!";
-  }
-
-  await loadDeleteOptions();
-  await loadMoveOptions();
-
- }catch(e){
-  status.textContent="Delete failed: "+e.message;
- }finally{
-  button.disabled=false;
- }
-}
-
-/* START */
 checkSession();
 </script>
 </body>
