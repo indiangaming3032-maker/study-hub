@@ -316,6 +316,28 @@ footer{
  #jh-certificate h1{font-size:30px}
  #jh-cert-name{font-size:29px}
 }
+
+/* TOPPER NOTES - GOLD / PURPLE NEON */
+.topper-box{
+ background:linear-gradient(145deg,#26113d,#090d20);
+ border:2px solid #d7a7ff;border-radius:20px;padding:24px;
+ margin:24px auto;max-width:760px;
+ box-shadow:0 0 16px #a855f755,0 0 34px #7b00ff30;
+}
+.topper-box h3,.topper-heading{
+ color:#ffd76a;text-align:center;text-shadow:0 0 12px #d69b24;
+}
+.topper-box p{text-align:center;color:#e4d2ff;line-height:1.6}
+.topper-box select,.topper-box input{border-color:#c084fc}
+.topper-card{
+ background:linear-gradient(145deg,#211331,#0a1020);
+ border:1px solid #c084fc;border-radius:16px;padding:20px;
+ box-shadow:0 0 15px #a855f733;
+}
+.topper-card h3{color:#ffd76a;text-shadow:0 0 9px #d69b24}
+.topper-card p{color:#dfd1f4;line-height:1.5}
+.topper-type-label{color:#ffd76a!important;font-weight:bold}
+
 </style>
 </head>
 
@@ -327,6 +349,7 @@ footer{
   <a href="#" onclick="goHome();return false">Home</a>
   <a href="#" onclick="showClasses();return false">Classes</a>
   <a href="#" onclick="showAllNotes();return false">Notes</a>
+  <a href="#" onclick="showTopperNotes();return false">🏆 Topper Notes</a>
   <a href="#" onclick="showAbout();return false">About</a>
   <a href="#" onclick="showAdmin();return false">Admin</a>
  </nav>
@@ -381,6 +404,15 @@ footer{
   <div class="card">
    <p>JAITISH NOTES HUB विद्यार्थियों के लिए एक शैक्षणिक प्लेटफॉर्म है। यहाँ Class 9 और Class 10 के Notes और Study Materials उपलब्ध कराए जाते हैं।</p>
    <p>JAITISH NOTES HUB is an educational platform for students.</p>
+  </div>
+ </section>
+
+ <section>
+  <div class="topper-box">
+   <h3>🏆 TOPPER'S NOTES</h3>
+   <p>Special Study Materials • Class 9 & 10</p>
+   <p>Topper Notes अब Regular Notes से अलग एक ही जगह पर।</p>
+   <button onclick="showTopperNotes()">🏆 EXPLORE TOPPER NOTES</button>
   </div>
  </section>
 
@@ -457,6 +489,27 @@ footer{
  </section>
 </div>
 
+<div id="topperNotesPage" class="page hidden">
+ <section>
+  <button class="back-button" onclick="goHome()">← Home</button>
+  <h2 class="topper-heading">🏆 TOPPER'S NOTES</h2>
+  <p style="text-align:center;color:#dfd1f4">Special Notes for Class 9 & 10</p>
+  <div class="panel">
+   <label>Select Class</label>
+   <select id="topperClassFilter" onchange="loadTopperNotes()">
+    <option value="">All Classes</option><option value="9">Class 9</option><option value="10">Class 10</option>
+   </select>
+   <label>Select Subject</label>
+   <select id="topperSubjectFilter" onchange="loadTopperNotes()">
+    <option value="">All Subjects</option><option>Physics</option><option>Chemistry</option>
+    <option>Biology</option><option>Mathematics</option><option>Hindi</option>
+    <option>English</option><option>Social Science</option>
+   </select>
+  </div>
+  <div id="topperNotesList" class="grid"></div>
+ </section>
+</div>
+
 <div id="pdfPage" class="page hidden">
  <section>
   <button class="back-button" onclick="backFromPDF()">← Back to Notes</button>
@@ -506,6 +559,12 @@ footer{
    <select id="uploadClass">
     <option value="9">Class 9</option>
     <option value="10">Class 10</option>
+   </select>
+
+   <label class="topper-type-label">Upload Type</label>
+   <select id="uploadType">
+    <option value="regular">📘 Regular Notes</option>
+    <option value="topper">🏆 Topper Notes</option>
    </select>
 
    <label>Subject</label>
@@ -723,6 +782,10 @@ function displaySubject(subject){
  return subject;
 }
 
+function displayChapter(chapter){
+ return String(chapter||"").replace(/^TOPPER::/,"");
+}
+
 function getChapterNumber(note){
  const t=String(note.chapter||"")+" "+String(note.title||"");
  const m=t.match(/(?:chapter|ch|अध्याय)?\s*[-._#:]?\s*(\d+)/i);
@@ -760,7 +823,7 @@ function makeNoteCard(note,url){
  p2.textContent="विषय: "+displaySubject(note.subject);
 
  const p3=document.createElement("p");
- p3.textContent="अध्याय: "+note.chapter;
+ p3.textContent="अध्याय: "+displayChapter(note.chapter);
 
  const b=document.createElement("button");
  b.textContent="📖 Read PDF";
@@ -796,7 +859,7 @@ function backFromPDF(){
 async function getNotes(className,subject){
  let q=db.from("notes").select(
   "id,class_name,subject,chapter,title,file_path,created_at"
- );
+ ).not("chapter","like","TOPPER::%");
 
  if(className)q=q.eq("class_name",className);
 
@@ -959,7 +1022,9 @@ async function uploadPDF(){
 
  const className=document.getElementById("uploadClass").value;
  const subject=document.getElementById("uploadSubject").value;
- const chapter=document.getElementById("uploadChapter").value.trim();
+ const rawChapter=document.getElementById("uploadChapter").value.trim();
+ const uploadType=document.getElementById("uploadType").value;
+ const chapter=uploadType==="topper"?"TOPPER::"+rawChapter:rawChapter;
  const title=document.getElementById("uploadTitle").value.trim();
  const file=document.getElementById("uploadFile").files[0];
 
@@ -999,8 +1064,11 @@ async function uploadPDF(){
    throw inError;
   }
 
-  status.textContent="PDF uploaded successfully!";
+  status.textContent=uploadType==="topper"
+   ?"🏆 Topper Notes uploaded successfully! It is now listed in the separate Topper Notes section."
+   :"PDF uploaded successfully!";
 
+  document.getElementById("uploadType").value="regular";
   document.getElementById("uploadChapter").value="";
   document.getElementById("uploadTitle").value="";
   document.getElementById("uploadFile").value="";
@@ -1027,6 +1095,7 @@ async function loadMoveOptions(){
  const {data,error}=await db.from("notes")
   .select("id,subject,chapter,title")
   .eq("class_name","9")
+  .not("chapter","like","TOPPER::%")
   .order("created_at",{ascending:true});
 
  if(error){
@@ -1120,7 +1189,7 @@ async function loadDeleteOptions(){
   option.textContent=
    "Class "+note.class_name+" | "+
    displaySubject(note.subject)+" | "+
-   note.chapter+" | "+note.title;
+   displayChapter(note.chapter)+" | "+note.title;
 
   select.appendChild(option);
  });
@@ -1189,6 +1258,60 @@ async function deleteSelectedNote(){
  }finally{
   button.disabled=false;
  }
+}
+
+/* TOPPER NOTES - USES EXISTING notes TABLE AND study-notes BUCKET; NO SQL */
+function showTopperNotes(){
+ document.getElementById("topperClassFilter").value="";
+ document.getElementById("topperSubjectFilter").value="";
+ showPage("topperNotesPage");
+ loadTopperNotes();
+}
+
+async function loadTopperNotes(){
+ const box=document.getElementById("topperNotesList");
+ box.innerHTML='<div class="card">Loading Topper Notes...</div>';
+ const cls=document.getElementById("topperClassFilter").value;
+ const subject=document.getElementById("topperSubjectFilter").value;
+ try{
+  let q=db.from("notes").select("id,class_name,subject,chapter,title,file_path,created_at")
+   .like("chapter","TOPPER::%").order("created_at",{ascending:false});
+  if(cls)q=q.eq("class_name",cls);
+  if(subject){
+   if(subject==="Physics")q=q.or("subject.eq.Physics,subject.eq.Science,subject.eq.Science - Physics");
+   else q=q.eq("subject",subject);
+  }
+  const {data,error}=await q;
+  if(error)throw error;
+  box.innerHTML="";
+  if(!data||!data.length){
+   box.innerHTML='<div class="card no-notes"><h3>🏆 No Topper Notes Yet</h3><p>Admin द्वारा Topper Notes upload होने पर यहाँ दिखाई देंगे।</p></div>';
+   return;
+  }
+  for(const note of data){
+   const {data:fileData,error:fileError}=await db.storage.from(BUCKET).createSignedUrl(note.file_path,3600);
+   if(fileError||!fileData?.signedUrl)continue;
+   const card=document.createElement("div");card.className="topper-card";
+   const h=document.createElement("h3");h.textContent="🏆 "+note.title;
+   const p1=document.createElement("p");p1.textContent="Class: "+note.class_name;
+   const p2=document.createElement("p");p2.textContent="Subject: "+displaySubject(note.subject);
+   const p3=document.createElement("p");p3.textContent="Chapter: "+displayChapter(note.chapter);
+   const read=document.createElement("button");read.textContent="📖 Read PDF";
+   read.onclick=()=>openTopperPDF(note.title,fileData.signedUrl);
+   const download=document.createElement("a");download.className="btn";download.textContent="📥 Download";
+   download.href=fileData.signedUrl;download.target="_blank";download.rel="noopener";
+   card.append(h,p1,p2,p3,read,download);box.appendChild(card);
+  }
+  if(!box.children.length)box.innerHTML='<div class="card">PDF links are unavailable. Please try again.</div>';
+ }catch(e){box.innerHTML='<div class="card">Error: '+safeText(e.message)+'</div>';}
+}
+
+function openTopperPDF(title,url){
+ lastNotesPage="topperNotesPage";
+ document.getElementById("pdfTitle").textContent=title;
+ document.getElementById("pdfFrame").src=url+"#toolbar=1";
+ document.getElementById("pdfDownload").href=url;
+ showPage("pdfPage");
 }
 
 /* START EXISTING WEBSITE SESSION */
