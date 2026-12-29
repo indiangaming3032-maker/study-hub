@@ -1637,6 +1637,47 @@ function jhCertificate(){
  });
 }
 </script>
+<script>
+// JAITISH NOTES HUB - Sanskrit Auto Fix
 
+document.querySelectorAll("select").forEach(select => {
+    const options = Array.from(select.options);
+
+    const hasEnglish = options.some(o =>
+        o.textContent.trim().toLowerCase() === "english"
+    );
+
+    const hasSocialScience = options.some(o =>
+        o.textContent.trim().toLowerCase() === "social science"
+    );
+
+    const hasSanskrit = options.some(o =>
+        o.value === "Sanskrit" ||
+        o.textContent.trim() === "संस्कृत"
+    );
+
+    if (hasEnglish && hasSocialScience && !hasSanskrit) {
+        const option = document.createElement("option");
+        option.value = "Sanskrit";
+        option.textContent = "संस्कृत";
+
+        const socialOption = options.find(o =>
+            o.textContent.trim().toLowerCase() === "social science"
+        );
+
+        select.insertBefore(option, socialOption);
+    }
+});
+
+// Sanskrit display name
+if (typeof window.displaySubject === "function") {
+    const oldDisplaySubject = window.displaySubject;
+
+    window.displaySubject = function(subject) {
+        if (subject === "Sanskrit") return "संस्कृत";
+        return oldDisplaySubject(subject);
+    };
+}
+</script>
 </body>
 </html>
